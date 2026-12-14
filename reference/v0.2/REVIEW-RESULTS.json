@@ -1,0 +1,228 @@
+{
+  "utc": "2026-12-14T00:09:12.109Z",
+  "playwright": "1.57.0",
+  "file": "Omarchy-Linux-Reference-v0.2.html",
+  "results": [
+    {
+      "engine": "chromium",
+      "caseId": "offline-layout-320",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 320,
+        "viewport": 320,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "chromium",
+      "caseId": "offline-layout-390",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 390,
+        "viewport": 390,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "chromium",
+      "caseId": "offline-layout-1280",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 1280,
+        "viewport": 1280,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "chromium",
+      "caseId": "offline-with-no-js",
+      "status": "PASS",
+      "evidence": "static controls not required to access warnings"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "raw-copy-resolved",
+      "status": "PASS",
+      "evidence": "Get-FileHash \"$HOME\\Downloads\\omarchy-4.6.1-x86.iso\" -Algorithm SHA256"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "raw-copy-refusal",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "raw-copy-missing",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "stale-copy-result",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "saved-edit-delete-reload",
+      "status": "PASS",
+      "evidence": "3 append-only revisions; final head deleted"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "false-save-denial",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "false-save-readback",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "dirty-source-binding",
+      "status": "PASS",
+      "evidence": [
+        "overview-stack",
+        "overview-scope"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "caseId": "guarded-import-and-orphan",
+      "status": "PASS",
+      "evidence": "legacy note retained, 4 invalid or collision cases rejected"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "two-tab-conflict",
+      "status": "PASS"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "templates-and-preview",
+      "status": "PASS",
+      "evidence": "all templates; json/plain/md"
+    },
+    {
+      "engine": "chromium",
+      "caseId": "deleted-note-invalidates-preview",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "offline-layout-320",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 320,
+        "viewport": 320,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "webkit",
+      "caseId": "offline-layout-390",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 390,
+        "viewport": 390,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "webkit",
+      "caseId": "offline-layout-1280",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 1280,
+        "viewport": 1280,
+        "visibleOne": true,
+        "chapters": 15,
+        "ids": 43
+      }
+    },
+    {
+      "engine": "webkit",
+      "caseId": "offline-with-no-js",
+      "status": "PASS",
+      "evidence": "static controls not required to access warnings"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "raw-copy-resolved",
+      "status": "PASS",
+      "evidence": "Get-FileHash \"$HOME\\Downloads\\omarchy-4.6.1-x86.iso\" -Algorithm SHA256"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "raw-copy-refusal",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "raw-copy-missing",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "stale-copy-result",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "saved-edit-delete-reload",
+      "status": "PASS",
+      "evidence": "3 append-only revisions; final head deleted"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "false-save-denial",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "false-save-readback",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "dirty-source-binding",
+      "status": "PASS",
+      "evidence": [
+        "overview-stack",
+        "overview-scope"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "caseId": "guarded-import-and-orphan",
+      "status": "PASS",
+      "evidence": "legacy note retained, 4 invalid or collision cases rejected"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "two-tab-conflict",
+      "status": "PASS"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "templates-and-preview",
+      "status": "PASS",
+      "evidence": "all templates; json/plain/md"
+    },
+    {
+      "engine": "webkit",
+      "caseId": "deleted-note-invalidates-preview",
+      "status": "PASS"
+    }
+  ],
+  "sha256": "327fba50f8eda0316810cb61be22534cb0ea7369bcc0600147ba3046d5fe04d6"
+}

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Omarchy &amp; Linux Reference v0.2</title>
+<style>:root{color-scheme:light dark;--paper:#f3f6f5;--surface:#fff;--text:#192927;--muted:#4a625d;--border:#c5d5d0;--accent:#07584d;--code:#112925;--code-fg:#e8fbef;--warn:#741d0b;--warn-bg:#fff2df;--focus:#995317}
+@media (prefers-color-scheme:dark){:root{--paper:#12211e;--surface:#172d27;--text:#e8f3ed;--muted:#a9c7bc;--border:#476a5c;--accent:#a1edce;--code:#0b1815;--code-fg:#ebfff6;--warn:#ffd4a7;--warn-bg:#40241a;--focus:#ffbc85}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans CJK JP","Hiragino Sans",Meiryo,sans-serif;line-height:1.72;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+.wrapper{width:min(100% - 2rem, 59rem);margin-inline:auto}
+.hero{padding:clamp(1.65rem, 5vw, 4rem) 0 2rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.overline{font-weight:700;font-size:.73rem;letter-spacing:.095em;color:var(--accent);margin:0}
+h1,h2,h3{line-height:1.35;margin:.35em 0 .48em}
+h1{font-size:clamp(1.95rem, 6vw, 3.5rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.35rem, 3.8vw, 1.9rem)}
+h3{font-size:1.10rem}
+.lede{max-width:51rem;font-size:1.07rem}.version{color:var(--muted);font-size:.9rem}
+.callout,.stop{border:1px solid currentColor;border-left-width:.38rem;padding:.65rem .9rem;color:var(--warn);background:var(--warn-bg);border-radius:.5rem}
+a{color:var(--accent);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.contents,.chapter{padding:clamp(.95rem,3vw,1.7rem);margin:1rem 0;background:var(--surface);border:1px solid var(--border);border-radius:1rem;scroll-margin-top:.85rem}
+.contents ol{padding-inline-start:1.6rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));column-gap:1.7rem}
+.contents li{min-width:0}.contents li a{display:inline-flex;min-height:2.65rem;align-items:center}.chapter header{margin-block-end:1.05rem}
+.block{margin-block:1rem 1.2rem;break-inside:avoid-page}.block+.block{padding-top:1rem;border-top:1px solid var(--border)}
+.block p:last-child{margin-block-end:0}
+.toplink{margin-bottom:0}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-block:.8rem}
+button,.pills a,select,input,textarea{font:inherit;color:inherit;background:var(--surface);max-width:100%;border:1px solid var(--border);border-radius:.45rem}
+button,.pills a,select{min-height:2.75rem;padding:.25rem .65rem}
+.pills a{display:inline-flex;align-items:center;text-decoration:none;color:var(--accent)}
+button{font-weight:640;cursor:pointer}button:disabled{opacity:.6;cursor:default}
+input,textarea{padding:.4rem .55rem}textarea{width:100%;min-height:7rem}
+select{display:block}label[for=manual-select]{display:block;font-weight:700}
+pre{margin:.65rem 0;color:var(--code-fg);background:var(--code);border-radius:.5rem;padding:.75rem;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.manual-display{font-size:clamp(1.23rem,4.5vw,1.9rem);letter-spacing:.025em;user-select:text}
+.status-message{border-left:3px solid var(--accent);padding-left:.65rem}
+.space-example{display:block;overflow-wrap:anywhere}
+dt{font-weight:700;margin-top:.3rem}
+dd{margin-inline-start:0}
+kbd{border:1px solid var(--border);border-bottom-width:3px;border-radius:.3rem;padding:.02rem .35rem}
+.smallcard{padding:1rem;border:1px solid var(--border);border-radius:.65rem;margin:.6rem 0;break-inside:avoid-page}
+.smallcard p:last-child{margin-bottom:0}.references li{margin-block:.45rem}.url-print{display:none}
+footer{font-size:.8rem;color:var(--muted);padding-bottom:.8rem}
+.skip{position:absolute;top:0;left:0;transform:translateY(-120%);padding:.6rem;background:var(--surface);z-index:2}.skip:focus{transform:none}
+.studio-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+@page{size:A4;margin:15mm 15mm 15mm 15mm}
+@media print{
+  :root{color-scheme:light;--paper:#fff;--surface:#fff;--text:#111;--muted:#333;--border:#b2c0bb;--accent:#173d34;--code:#f3f6f5;--code-fg:#111;--warn:#761d0c;--warn-bg:#fff9ea}
+  body{font-family:"Noto Sans CJK JP","Noto Sans",sans-serif;font-size:9.4pt;line-height:1.63}
+  .wrapper{width:100%}.hero{padding:0 0 .55rem;border:0}.hero h1{font-size:25pt}.lede{font-size:10pt}.version{font-size:8.4pt}.callout{background:white}
+  .no-print{display:none!important}
+  .chapter,.contents{padding:.45rem 0;margin:.35rem 0;border:0;border-radius:0;}
+  .chapter header,h2,h3{break-after:avoid-page}
+  section.chapter header{margin-bottom:.32rem;border-bottom:1px solid #adbeb8}
+  h2{font-size:15pt}h3{font-size:10.6pt}.overline{font-size:7.6pt}
+  p{margin:.28rem 0 .46rem}.block{margin:.42rem 0}.block+.block{padding-top:.3rem;border:0}
+  .contents ol{display:block;columns:3;margin:0}.contents li a{display:inline;min-height:0;text-decoration:none}.contents h2{margin-bottom:.4rem}
+  pre{border:1px solid #9eaea8;padding:.18rem .46rem;font-size:8.5pt;margin:.25rem 0}
+  .stop{color:#671607;border:0;border-left:2px solid currentColor;background:#fff;margin:.24rem 0;padding:.12rem .35rem}
+  .smallcard{padding:.34rem .45rem;margin:.30rem 0}
+  .references{padding-inline-start:1.35rem}.references li{break-inside:avoid-page}.url-print{display:block;font-size:7.5pt}
+  a{color:#121212}.cmd-details{margin:.2rem 0}
+}
+</style></head>
+<body id="top" class="reference">
+<a class="skip no-print" href="#main">本文に移動</a>
+<header class="hero"><div class="wrapper">
+<p class="overline">LINUX POWER LAB <span aria-hidden="true">/</span> 実機セットアップ・学習リファレンス</p>
+<h1>Omarchy &amp; Linux Reference v0.2</h1>
+<p class="lede">PCがまだ起動していなくても、この手引きから確認できます。先に起動媒体と接続を確かめ、インストールは内蔵SSDを特定してから進めます。</p>
+<p class="version">2026年12月16日到着予定の構成向け · 実機未試験 · 公式資料の対象版とPC固有の未確認事項を区別</p>
+<div class="callout" role="note"><strong>SSD消去は2回、対象は別です。</strong> Windowsで起動媒体を書き込むと外付け2 TBを、Omarchyの全ディスクインストールを確定すると選んだ内蔵1 TBを消去します。容量・型番・可能ならシリアルで対象を識別できないときは進まないでください。</div>
+<nav class="pills no-print" aria-label="主要機能"><a href="#prep">到着前の準備</a><a href="#network-lab">ネットワーク診断</a><a href="#manual">手入力モード</a><a href="#studio">学習ノート</a></nav>
+</div></header>
+<main class="wrapper" id="main">
+<nav class="contents" aria-label="章の目次"><h2>目次</h2><ol><li><a href="#overview">01 OmarchyとLinuxの全体像</a></li><li><a href="#prep">02 到着前の準備</a></li><li><a href="#hardware">03 開梱・機器接続</a></li><li><a href="#uefi">04 BIOS・UEFI</a></li><li><a href="#boot">05 起動媒体・ライブ環境</a></li><li><a href="#network">06 ネットワーク接続・障害切り分け</a></li><li><a href="#install">07 Omarchyインストール</a></li><li><a href="#japanese">08 日本語環境</a></li><li><a href="#desktop">09 デスクトップ操作</a></li><li><a href="#gpu">10 NVIDIA・GPU環境</a></li><li><a href="#commands">11 Linux基本コマンド</a></li><li><a href="#dev">12 プログラミング開発環境</a></li><li><a href="#ai">13 ローカルAI</a></li><li><a href="#devices">14 Windows・iPhoneとの連携</a></li><li><a href="#backup">15 バックアップ・復旧・保守</a></li></ol></nav>
+<section class="chapter no-print" id="manual"><header><span class="overline">PHONE MODE</span><h2>手入力モード</h2></header>
+<p>Linux機がまだ使えないときは、このスマートフォン画面を横に置いて入力します。この端末にコピーした文字列が別のPCのクリップボードに入るわけではありません。オフラインでも本文・コマンドを読めますが、外部の出典リンクにはネット接続が必要です。</p>
+<noscript><p>操作機能は使えません。各章の固定表示から、必要なコマンドを1つずつ確認できます。</p></noscript>
+<div id="manual-ui" hidden>
+<label for="manual-select">コマンドを選ぶ</label><select id="manual-select"></select>
+<p id="manual-platform"></p><p id="manual-purpose"></p>
+<pre class="manual-display" aria-label="入力用コマンド"><code id="manual-command"></code></pre>
+<div class="pills"><button type="button" id="manual-copy">コピー</button><button type="button" id="manual-spaces" aria-pressed="false">空白位置を見る</button><button type="button" id="manual-prev">前のコマンド</button><button type="button" id="manual-next">次のコマンド</button></div>
+<p id="manual-status" class="status-message" role="status" aria-live="polite"></p>
+<p id="manual-space-legend" hidden><code>·</code> は半角スペースの位置です。実際の入力・コピーにこの記号は含まれません。</p>
+<p id="manual-key">半角英数字の入力モードに切り替え、<kbd>Space</kbd> は空白、<kbd>Enter</kbd> は確定。貼り付け先が同じ端末でない場合は表示を見ながら手入力してください。</p>
+<dl class="manual-detail"><dt>期待される結果</dt><dd id="manual-expected"></dd><dt>進む条件・止まる条件</dt><dd id="manual-stop"></dd></dl>
+</div></section>
+<section class="chapter" id="overview"><header><span class="overline">CH 01</span><h2>01 OmarchyとLinuxの全体像</h2></header><section class="block" id="overview-stack"><h3>仕組みを3層に分ける</h3><p>Linuxはカーネル、Arch LinuxはOSの土台、OmarchyはArchとHyprlandを使うデスクトップ環境・アプリ・運用手順をまとめたものです。画面が出ること、ネットが通ること、作業が保存されることは別に確認します。</p></section><section class="block" id="overview-scope"><h3>この手引きの対象</h3><p>2026年12月14日確認の安定版 Omarchy 4.6.1 x86。Ryzen 7 7700・RTX 5060 8GB・RAM 32GBの新PCはx86を選びます。RTX 5060搭載でも、ARM用のRTX Spark版ではありません。現物の起動・無線・暗号化解除・GPUは未試験です。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="prep"><header><span class="overline">CH 02</span><h2>02 到着前の準備</h2></header><section class="block" id="prep-day1"><h3>12月16日：最初に行うこと</h3><p>手引きPDFをiPhoneの「ファイル」へ保存し、別アプリから機内モードで開けるか確認。USB有線または2.4GHzレシーバー付きキーボード、モニター、LANケーブルを用意します。到着後は「機器接続 → UEFI → ライブ起動 → ネット・画面・入力 → 1TBを再確認 → インストール → 2TBを外して起動確認」の順。ライブまでで切り上げても構いません。</p></section><section class="block" id="prep-media"><h3>2台のSSDの役割を紙に書く</h3><p>外付け2TB＝一時起動媒体、内蔵1TB＝新PCの導入先。Windows機の内蔵ディスクは一切書き換えません。起動媒体の作成は2TB全体を消す可能性があるため、空または退避と復元確認済みに限ります。別の書き込み可能なPCでISOを用意できず、新PCもOSなしなら、その場では進めません。別の小容量USBメモリーを使えば2TBを消さずに済みます。</p></section><section class="block" id="prep-hash"><h3>ダウンロードが正しいか照合</h3><p>WindowsのPowerShellで、ISOをユーザーのDownloads直下へ記載ファイル名で保存した場合のコマンドです。ファイル名が違う場合は先に確認し、該当ファイルを指定します。 SHA-256は取得時の同一性確認です。公開元の真正性を別途検証する場合は公式配布の署名・鍵指紋を照合します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Windows PowerShell（準備用PC）</dd></dl><pre><code>Get-FileHash &quot;$HOME\Downloads\omarchy-4.6.1-x86.iso&quot; -Algorithm SHA256</code></pre><p><strong>期待される結果：</strong>Hash欄（英字の大小は不問）：9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594</p><p class="stop"><strong>停止条件：</strong>64桁全体が公式リリース掲載値と一致しない、または意図したファイルを指しているか不明なら書き込み禁止。</p><button type="button" class="command-open no-print" data-target="prep-hash" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="hardware"><header><span class="overline">CH 03</span><h2>03 開梱・機器接続</h2></header><section class="block" id="hardware-wiring"><h3>最小構成で画面を出す</h3><p>電源を入れる前に、モニターを背面のRTX 5060側のHDMI/DisplayPortへ接続し、モニターの入力を合わせます。次にUSB有線キーボード・マウス、必要なら有線LAN。無線USB子機は機種名・USB IDを記録できる状態で準備し、他の外付けディスクは外しておきます。</p></section><section class="block" id="hardware-noimage"><h3>画面が出ないとき</h3><p>モニターの電源・入力・ケーブルを見直し、別ポートやケーブルを1項目ずつ試します。初回の起動待ちは機器の案内を優先。異臭、異音、破損、電源断の反復があれば作業停止。正常な画面が確認できるまでディスク作業はしません。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="uefi"><header><span class="overline">CH 04</span><h2>04 BIOS・UEFI</h2></header><section class="block" id="uefi-check"><h3>新PCの設定だけ確認</h3><p>マザーボードの型番と起動メニューのキーは未確認です。起動画面やメーカー説明書で確認し、一時起動メニューでUEFIの外付け媒体を選びます。同じ媒体が2行あればUEFIの方を優先し、Legacy/CSMに切り替えません。変更前の設定は写真・メモで控えます。</p></section><section class="block" id="uefi-security"><h3>Secure BootとTPMを混同しない</h3><p>現行公式ISOを起動するには、対象の新PCでSecure Bootを一時的に無効化するよう公式手順に記載があります。TPM 2.0は有効のまま。TPMの初期化・Secure Bootキーの消去・既存OSがある別PCの設定変更はしないでください。既存OSや回復キーへの影響が不明なら中断します。インストール後のSecure Bootは別工程です。</p></section><section class="block" id="uefi-mode"><h3>ライブ起動がUEFIか確認</h3><p>端末でEFI情報ディレクトリーの有無を確認する読み取りコマンドです。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchyライブ端末</dd></dl><pre><code>ls -d /sys/firmware/efi</code></pre><p><strong>期待される結果：</strong>/sys/firmware/efi が表示される。</p><p class="stop"><strong>停止条件：</strong>パスがない、または確認できないときは導入せず、起動メニューからUEFIラベルの媒体を選び直す。</p><button type="button" class="command-open no-print" data-target="uefi-mode" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="boot"><header><span class="overline">CH 05</span><h2>05 起動媒体・ライブ環境</h2></header><section class="block" id="boot-writing"><h3>Rufusの書き込み先は外付け2TBのみ（消去）</h3><p>準備用WindowsではRufusを使用。ISO選択前に、外付けを接続した前後の機器名・容量を見比べます。外付けSSDが非表示なら、公式FAQにある「List USB Hard Drives」を使う場合に限り一覧を広げ、再び機器を確認。書き込み開始前に対象の名前・容量・物理的な接続を三点照合します。一つでも曖昧なら開始しません。Ventoyも初回に消去を伴い、4.6.1での実機確認がないため第一候補にしません。 4.6系は固定型USBドライブからのUEFI起動を考慮していますが、外付け2TBのケース・接続方式の相性は実機未試験です。</p></section><section class="block" id="boot-live"><h3>Spaceでライブに入る（非インストール）</h3><p>新PCで起動媒体を選び、Omarchyインストーラーの歓迎画面でSpace（空白キー）を1回押します。デスクトップを目印に、有線キーボード・画面・USB無線LAN・ネットワークを試します。想定外の画面ならインストールを開始せず、媒体と版を見直します。ライブで行った設定は本体に引き継がれると見なしません。</p></section><section class="block" id="boot-disks"><h3>1TBと2TBを読み取りだけで見分ける</h3><p>MODEL・TRAN・SIZEを実物やカタログと照合します。ディスク名だけで判断しません。1TBは約931GiB、2TBは約1.82TiBと表示されることがあります。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchyライブ端末</dd></dl><pre><code>lsblk -d -o NAME,SIZE,MODEL,TRAN</code></pre><p><strong>期待される結果：</strong>内蔵1TBと外付けUSB 2TBが別行。名前・容量・接続方法と役割が一致。</p><p class="stop"><strong>停止条件：</strong>同じ容量が複数、型番が空で区別できない、期待しないディスクが見える場合はインストールしない。</p><button type="button" class="command-open no-print" data-target="boot-disks" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="network"><header><span class="overline">CH 06</span><h2>06 ネットワーク接続・障害切り分け</h2></header><section class="block" id="network-ui"><h3>4.6はNetworkManager</h3><p>トップバーのネットワーク、またはSuper＋Ctrl＋N。端末なら nmtui で接続画面を開けます。古いiwctl手順と混ぜません。まず同じ設置場所で親機のSSIDが見えるか試します。WLAN子機とマザーボードの型番は現物確認後に記録。下の診断はUSB→ドライバー→電波→IP→DNS→HTTPSの順です。</p></section><section class="block" id="network-usb"><h3>USB子機は列挙されているか</h3><p>子機を差す前後の一覧を見比べ、増えた行のUSB ID（VID:PID）を控えます。良好なUSB認識だけではWi-Fiドライバーの動作は確認できません。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>lsusb</code></pre><p><strong>期待される結果：</strong>差したときだけ現れるUSB機器の行。例：ID xxxx:yyyy。</p><p class="stop"><strong>停止条件：</strong>出力例のIDは入力しない。増えなければ別USBポートを試し、ドライバー推定は中断。</p><button type="button" class="command-open no-print" data-target="network-usb" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-device"><h3>Wi-Fiインターフェースはあるか</h3><p>NetworkManagerにWi-Fiが見えているか確認します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>nmcli device status</code></pre><p><strong>期待される結果：</strong>TYPEにwifiの行。STATEがdisconnectedでも認識はしています。</p><p class="stop"><strong>停止条件：</strong>USB IDは見えるがwifi行がないなら、子機のIDとカーネル・ドライバー対応を調べる。有線へ退避。未確認ドライバーを導入しない。</p><button type="button" class="command-open no-print" data-target="network-device" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-scan"><h3>SSIDと信号を見る</h3><p>アクセスポイント（無線親機）の検出と信号欄を確認します。出た一覧は周辺のSSIDを含むので、そのまま公開しません。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>nmcli device wifi list</code></pre><p><strong>期待される結果：</strong>SSIDとSIGNALの一覧。自宅SSIDが対象。</p><p class="stop"><strong>停止条件：</strong>自宅SSIDが見えない、または接続が不安定なら同じ子機を親機近くで比較。USB未認識、電波不足、対応帯域不足を混同しない。</p><button type="button" class="command-open no-print" data-target="network-scan" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-address"><h3>IPアドレスを見る</h3><p>SSIDとの接続成立後、対象インターフェースのアドレスを確認します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>ip -br address</code></pre><p><strong>期待される結果：</strong>対象に有効なアドレス。家庭用IPv4なら192.168.x.x等の例が一般的。IPv6も利用可。</p><p class="stop"><strong>停止条件：</strong>IPv4が自己割当169.254.x.xだけ、またはリンクローカルだけで接続できないときはDHCPとゲートウェイを確認する。</p><button type="button" class="command-open no-print" data-target="network-address" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-route"><h3>既定経路を確認する</h3><p>IPv4の既定ゲートウェイがあるかを確認します。IPv6専用環境なら同等のIPv6経路を別途確認します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>ip route</code></pre><p><strong>期待される結果：</strong>default via に続いてゲートウェイとインターフェース（IPv4利用時）。</p><p class="stop"><strong>停止条件：</strong>IPv4接続前提なのにdefault行がない場合、DNSよりルーター・DHCPを先に確認する。</p><button type="button" class="command-open no-print" data-target="network-route" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-dns"><h3>名前解決だけ確認する</h3><p>公式サイトのホスト名を問い合わせます。キャッシュの応答もあり得るため、インターネット接続の最終判定ではありません。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>getent hosts omarchy.org</code></pre><p><strong>期待される結果：</strong>アドレスと omarchy.org が表示される。</p><p class="stop"><strong>停止条件：</strong>既定経路はあるがここで止まるならDNSを疑う。</p><button type="button" class="command-open no-print" data-target="network-dns" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="network-https"><h3>HTTPSで実際の到達を確認する</h3><p>10秒で打ち切る読み取り確認。HTTPコードとTLSエラーを観察します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>curl -I --max-time 10 https://omarchy.org</code></pre><p><strong>期待される結果：</strong>200や3xxなどの応答行。200未満や4xx等も通信成立とページ取得可否を分けて読む。</p><p class="stop"><strong>停止条件：</strong>タイムアウトや証明書エラーの場合はネット・時刻・認証画面を確認。証明書検査を無効化しない。</p><button type="button" class="command-open no-print" data-target="network-https" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="install"><header><span class="overline">CH 07</span><h2>07 Omarchyインストール</h2></header><section class="block" id="install-before"><h3>消去に進める条件</h3><p>ライブで画面・キーボードが使え、ネット接続の見通しがある。外付け2TBが起動媒体、内蔵1TBが消去先と特定できている。内蔵1TBに必要な既存データがないと確認済み。暗号化解除に使えるキーボードと、第三者に見せず保管できるパスフレーズを準備。どれかが欠ければライブ確認までで停止します。 公式ISOにオフライン資材がありますが、さまざまな構成でネットなしに完了できるとはみなしません。ネット障害はまず安全に切り分けます。</p></section><section class="block" id="install-do"><h3>内蔵1TBへの全ディスク導入（消去）</h3><p>ライブからインストーラーへ戻れない場合は、起動媒体でもう一度起動し、今回はSpaceでライブに入らず案内を進めます。キーボード配列を現物に合わせてから入力。最後の対象一覧で1TBの識別情報を再照合して確認するまで確定しません。全ディスク方式は対象を消去し暗号化します。2TBは起動中に抜かず、完了後に電源を落としてから外します。</p></section><section class="block" id="install-after"><h3>USBを外して初回起動</h3><p>外付け2TBを外した状態で内蔵1TBから起動し、暗号化解除とデスクトップを確認。無線を使う場合は再接続、ディスプレイ・入力・音を確認します。起動できない、解除に失敗する、暗号化の状態が不明なら、再フォーマットやTPM消去をせず状態を記録します。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="japanese"><header><span class="overline">CH 08</span><h2>08 日本語環境</h2></header><section class="block" id="jp-config"><h3>表示と入力と物理配列を別々に設定</h3><p>表示言語はOmarchyメニュー Setup → Region → Language。入力方式は Setup → Keyboard → Input Methods から日本語（Mozc）を選択。Super＋Iで設定済みの入力方式を循環します。JIS/USの物理配列は別の設定で、見た目が日本語でも配列や変換が正しいとは限りません。</p></section><section class="block" id="jp-test"><h3>保存前に3つの文字を照合</h3><p>無題のテキスト編集欄で、半角英数（abc-_/）、かな→漢字変換、数字を確認します。端末コマンドは英数入力で、全角空白や長音ーをハイフンの代わりにしません。暗号化解除画面ではIMEを前提にしないでください。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="desktop"><header><span class="overline">CH 09</span><h2>09 デスクトップ操作</h2></header><section class="block" id="desktop-keys"><h3>Winキー＝Super、Enter＝Return</h3><p>Super＋Space＝Omarchyメニュー。Super＋Return＝端末。Super＋Shift＋Return＝ブラウザー。左Winキーを押したまま次のキーを押し、全部離す。インストーラー歓迎画面のSpace単独とは異なります。キーが反応しないときは配列、Fn、ライブと導入済みで画面が違う可能性を確認。</p></section><section class="block" id="desktop-apps"><h3>まず使う道具</h3><p>4.6の新規構成ではFoot（端末）、Chrome（ブラウザー）、Plain（設定・テキスト編集の既定）、Neovimなどが基準。導入済み環境で実際のアイコン・起動可否を確認します。端末ではコマンド実行中の Ctrl＋C は中断になり得るので、コピー操作と混同しません。クリップボード確認は無害な文字を未保存エディターに貼って照合。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="gpu"><header><span class="overline">CH 10</span><h2>10 NVIDIA・GPU環境</h2></header><section class="block" id="gpu-scope"><h3>RTX 5060の対応表と実機を分ける</h3><p>NVIDIA公式Linux x64対応製品一覧にRTX 5060を確認。Omarchy側のモジュールは配布経路に任せ、NVIDIAの単体 .run インストーラーを重ねません。画面が出てもGeForceが演算可能とは限らないので、再起動後に次の確認をします。</p></section><section class="block" id="gpu-smi"><h3>GPUとドライバーの見え方を確認</h3><p>追加インストール不要の診断を先に試します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>導入済みOmarchy端末</dd></dl><pre><code>nvidia-smi</code></pre><p><strong>期待される結果：</strong>製品名 GeForce RTX 5060、Driver Version、約8GB規模のVRAMが表示される。</p><p class="stop"><strong>停止条件：</strong>GPUが出ない、コマンドがない、ドライバーとの通信に失敗なら、版とエラーを記録。上書き導入はせず、画面接続、Omarchy標準ドライバーとライブ時との差を確認。</p><button type="button" class="command-open no-print" data-target="gpu-smi" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="commands"><header><span class="overline">CH 11</span><h2>11 Linux基本コマンド</h2></header><section class="block" id="commands-typing"><h3>iPhoneを見ながら1行ずつ</h3><p>コマンド欄の文字だけ手入力し、出力例と説明は打ちません。英数入力を選び、空白は半角スペース。見た目の折り返し位置ではEnterを押さず、行末で1回押します。記号は `-` が半角ハイフン、`/` がスラッシュ。プロンプトの `$` はコマンドに含まれる場合以外は打ちません。</p></section><section class="block" id="commands-pwd"><h3>現在地を確認</h3><p>変更を行わず、作業ディレクトリーを表示します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>pwd</code></pre><p><strong>期待される結果：</strong>例：/home/ユーザー名。ライブと導入済みでは場所が違ってよい。</p><p class="stop"><strong>停止条件：</strong>意図しない作業場所なら編集・インストール前にパスを確認する。</p><button type="button" class="command-open no-print" data-target="commands-pwd" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="commands-ls"><h3>作業場所の内容を確認</h3><p>現在地のファイルを長い形式で表示します。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>ls -l</code></pre><p><strong>期待される結果：</strong>パーミッション・所有者・名前などの一覧。空なら total 0 のみの場合があります。</p><p class="stop"><strong>停止条件：</strong>内容が想定外なら変更せず pwd を再確認する。</p><button type="button" class="command-open no-print" data-target="commands-ls" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="dev"><header><span class="overline">CH 12</span><h2>12 プログラミング開発環境</h2></header><section class="block" id="dev-first"><h3>環境が安定してから開発を開始</h3><p>作業用の新しいディレクトリーと、学習用リポジトリを用意してから着手。Omarchyの開発ツール案内ではNode.js・uvが含まれ、VS Code/Zedは必要に応じて選択。既存のWindows作業を移行せず、同じソースを再取得できる形にして版を記録します。</p></section><section class="block" id="dev-git"><h3>Gitが利用可能か確認</h3><p>実行ファイルの版だけ表示します。clone・push・認証変更は行いません。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>git --version</code></pre><p><strong>期待される結果：</strong>例：git version 2.x.y。実際の版を記録。</p><p class="stop"><strong>停止条件：</strong>コマンドがなければ導入案内を確認。インストール直後は開発より起動と保存を優先。</p><button type="button" class="command-open no-print" data-target="dev-git" hidden>このコマンドを手入力モードで見る</button></section><section class="block" id="dev-node"><h3>Node.jsの版を確認</h3><p>教材とプロジェクトの指定版を比べます。</p><dl class="cmd-details"><dt>入力場所</dt><dd>Omarchy端末</dd></dl><pre><code>node --version</code></pre><p><strong>期待される結果：</strong>例：v24.x.y。指定版と違えば切り分け材料にする。</p><p class="stop"><strong>停止条件：</strong>違う版でも直ちに全体を更新しない。プロジェクト固有の版指定を確認。</p><button type="button" class="command-open no-print" data-target="dev-node" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="ai"><header><span class="overline">CH 13</span><h2>13 ローカルAI</h2></header><section class="block" id="ai-first"><h3>最初は小さいモデルで基準を作る</h3><p>4.6にはローカルモデルへの入口がありますが、Ollamaなどの導入はネット、GPU、ディスク、更新の正常確認後。VRAM 8GBはモデルの重み以外に実行時データやコンテキストにも使われます。量子化した小型モデルを一つ選び、GPU/CPUどちらで実行されたか、初回応答、速度、メモリを同じ条件で記録。機種名だけで性能を断定しません。</p></section><section class="block" id="ai-stop"><h3>設定変更とネット公開を後回し</h3><p>最初はPC内のローカル利用だけ。他端末へ公開するための待受・ファイアウォール変更はしません。モデルの入手先・ライセンス・サイズを確認し、ダウンロードで空き容量が不足する場合や、GPUが見えず基準比較が成立しない場合は止めます。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="devices"><header><span class="overline">CH 14</span><h2>14 Windows・iPhoneとの連携</h2></header><section class="block" id="devices-offline"><h3>PCが動かなくてもiPhoneから参照</h3><p>HTMLを保存できる場合は「ファイル」へ。添付のプレビューで操作できない、またはChatGPTへ戻りにくい場合は操作を続けず、iPhoneのホーム画面またはアプリ切替から戻ってPDFを開き直します。端末間でクリップボードは共有される前提にせず、手入力とPDFを用意します。</p></section><section class="block" id="devices-data"><h3>最初は手動で1ファイルを往復</h3><p>無害なテキスト/JSONで転送・再読込を確認し、成功表示と実ファイルを別々に確認。LAN共有、外部公開、Memo-Nexusへの直接書込みは今回不要。SSID・鍵・シリアルの扱いを確認し、学習ノートを共有する場合は秘密情報を含めません。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section><section class="chapter" id="backup"><header><span class="overline">CH 15</span><h2>15 バックアップ・復旧・保守</h2></header><section class="block" id="backup-snapshots"><h3>スナップショットは別媒体のバックアップではない</h3><p>Omarchyのスナップショットは更新前後の戻り道になりますが、同じ物理ドライブが故障すれば一緒に失う可能性があります。学習記録は日付別のJSONを別の保存先へ書き出し、再読込で確認します。暗号化パスフレーズやリカバリーに必要な情報は手引き・GitHubに書き込みません。 公式のシステム復元では /home は戻りません。</p></section><section class="block" id="backup-transfer"><h3>外付け2TBの転用は後日（消去の可能性）</h3><p>内蔵だけの起動、解除、ネット、保存と復元を確認してから転用を検討。起動用媒体を失うので代替の起動・復旧手段を確保し、必要データがないと照合して別途判断します。失敗時には安易に初期化・スナップショット復元しない。発生時点・対象機器・表示を控え、読み取り確認から再開します。</p></section><section class="block" id="backup-boot"><h3>起動方式を記録する</h3><p>復旧手順が起動方式で異なります。導入済み環境の実際の方式を読み取ります。</p><dl class="cmd-details"><dt>入力場所</dt><dd>導入済みOmarchy端末</dd></dl><pre><code>omarchy-boot-backend</code></pre><p><strong>期待される結果：</strong>新規UEFI導入の想定は systemd-boot。</p><p class="stop"><strong>停止条件：</strong>異なる結果を直ちに変換しない。対応する公式復旧手順を選ぶ。</p><button type="button" class="command-open no-print" data-target="backup-boot" hidden>このコマンドを手入力モードで見る</button></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section>
+<section class="chapter" id="network-lab"><header><span class="overline">CONNECTION LAB</span><h2>ネットワーク診断</h2></header><section class="smallcard"><h3>第一手：USB子機で現在地を測る</h3><p>同じ設置場所でUSB認識、Wi-Fi機器、SSID/信号、IP、DNS、HTTPSを別々に記録。2階の親機近くでは安定・設置場所では不安定なら、ドライバーより伝搬・設置を優先して切り分けます。USB認識だけではWi‑Fi可とは判定しません。無線がソフト/ハードブロックなら rfkill list で表示を確認し、既知のスイッチや機内モードを確認します。</p></section><section class="smallcard"><h3>有線LAN：最初に試したい代替</h3><p>購入前に、手持ちのLANケーブルで親機付近にPCを仮置きして起動・導入できるか確認。2階から設置場所まで引く場合は経路・長さ・足元の安全を確保します。物理リンク、IP・DNS・HTTPSを順に試し、初回導入を無線の成否から切り離せます。</p></section><section class="smallcard"><h3>iPhoneテザリング：短時間の予備</h3><p>Wi-FiでiPhoneの共有回線につなぐにはPC側Wi-Fiが動作している必要があります。USB共有ならWi-Fi子機なしの可能性がありますが、USBデータケーブル・iPhone側の共有設定と「信頼」・Linux側の対応が必要。ライブでEthernet相当の新しい機器と疎通が出るまでは代替確定にしません。契約上限・通信量・充電を確認し、大きい更新を先送り。自分の新PC以外を信頼しないでください。</p></section><section class="smallcard"><h3>無線LANコンバーター：設置場所で電波が良い場合に検討</h3><p>PC側はEthernet、コンバーター側でWi-Fiを受けるため、LinuxのUSB子機ドライバー依存を減らせます。ただし弱い電波そのものは直りません。電波が受かる位置を先に測り、購入・設定変更は後で判断します。</p></section><section class="smallcard"><h3>PCを2階へ移す：まず仮設で結果を見る</h3><p>長いLAN配線が難しいとき、親機の近くで短い有線を使えば初期設定を切り離せます。設置・放熱・作業場所を確保。配線か常設移動かは、同じPC・同じ手順で比較したあと決めます。</p></section><section class="smallcard"><h3>記録欄に残す情報</h3><p>日時／設置場所／起動版／USB子機型番・VID:PID／マザーボード型番／接続方式／各段階のPASS・FAIL・UNKNOWN／別地点の対照／再接続結果。SSID名・MAC・シリアル・契約情報などは共有前に伏せます。</p></section><p class="toplink no-print"><a href="#top">↑ 目次へ</a></p></section>
+<section class="chapter no-print" id="studio"><header><span class="overline">LEARNING STUDIO · 限定試作</span><h2>学習ノートと教材注釈</h2></header><noscript><p>注釈・ノート生成の操作にはJavaScriptが必要です。本文とコマンドはそのまま読めます。</p></noscript></section>
+<section class="chapter" id="sources"><header><span class="overline">REFERENCES</span><h2>主な出典</h2></header><ol class="references"><li><a href="https://github.com/omacom/omarchy/releases/tag/v4.6.1">Omarchy 4.6.1 公式リリース</a><span class="url-print">https://github.com/omacom/omarchy/releases/tag/v4.6.1</span> 2026-12-10公開、2026-12-14確認。x86 ISOとSHA-256の版固定。</li><li><a href="https://iso.omarchy.org/omarchy-4.6.1-x86.iso">Omarchy 4.6.1 x86 ISO</a><span class="url-print">https://iso.omarchy.org/omarchy-4.6.1-x86.iso</span> ISO配布リンク。取得値はリリースの指紋と照合（この教材ではISOを入手・書き込みしていない）。</li><li><a href="https://omarchy.org/manual/getting-started/">Getting Started</a><span class="url-print">https://omarchy.org/manual/getting-started/</span> 公式現行版、2026-12-14確認。消去、暗号化、起動媒体、TPM、ライブ環境。個別公開日不明。</li><li><a href="https://omarchy.org/news/2026/12/omarchy-4-6/">Omarchy 4.6 ニュース</a><span class="url-print">https://omarchy.org/news/2026/12/omarchy-4-6/</span> 2026-12公表、2026-12-14確認。4.6系のアプリ・カーネル変更。</li><li><a href="https://omarchy.org/manual/security/">Security</a><span class="url-print">https://omarchy.org/manual/security/</span> 公式現行版、2026-12-14確認。導入後のSecure Boot・要件。個別公開日不明。</li><li><a href="https://github.com/pbatard/rufus/wiki/FAQ">Rufus FAQ</a><span class="url-print">https://github.com/pbatard/rufus/wiki/FAQ</span> 公式開発元、2026-12-14確認。USB外付けドライブ一覧。</li><li><a href="https://www.ventoy.net/en/doc_start.html">Ventoy 初期導入・実績表</a><span class="url-print">https://www.ventoy.net/en/doc_start.html</span> 2026-12-14確認。初回導入でデータ消去。現行ISOの検証済みとは扱わない。</li><li><a href="https://www.ventoy.net/en/isolist.html">Ventoy 検証済みISO一覧</a><span class="url-print">https://www.ventoy.net/en/isolist.html</span> 2026-12-14確認。掲載版とOmarchy 4.6.1を区別。</li><li><a href="https://omarchy.org/manual/networking/">Networking</a><span class="url-print">https://omarchy.org/manual/networking/</span> 公式現行版、2026-12-14確認。NetworkManager・接続UI。</li><li><a href="https://support.apple.com/ja-jp/111785">Apple：インターネット共有</a><span class="url-print">https://support.apple.com/ja-jp/111785</span> 2026-12-14確認。共有・接続の基礎。Linuxライブでの成立を保証しない。</li><li><a href="https://www.nvidia.com/en-us/drivers/details/283733/">NVIDIA Linux x64：対応製品</a><span class="url-print">https://www.nvidia.com/en-us/drivers/details/283733/</span> 2026-12-14確認。RTX 5060の掲載のみ。Omarchyのドライバー実測ではない。</li><li><a href="https://omarchy.org/manual/keyboard-mouse-trackpad/">日本語入力：Keyboard, Mouse, Trackpad</a><span class="url-print">https://omarchy.org/manual/keyboard-mouse-trackpad/</span> 公式現行版、2026-12-14確認。Mozc・ショートカット。</li><li><a href="https://omarchy.org/manual/fonts/">Omarchy Fonts</a><span class="url-print">https://omarchy.org/manual/fonts/</span> 公式現行版、2026-12-14確認。CJK字形と表示の区別。</li><li><a href="https://omarchy.org/manual/navigation/">Omarchy Navigation</a><span class="url-print">https://omarchy.org/manual/navigation/</span> 公式現行版、2026-12-14確認。メニュー、端末・ブラウザーのキー。</li><li><a href="https://omarchy.org/manual/development-tools/">Omarchy Development Tools</a><span class="url-print">https://omarchy.org/manual/development-tools/</span> 公式現行版、2026-12-14確認。標準・追加の開発環境。</li><li><a href="https://omarchy.org/manual/terminal/">Omarchy Terminal</a><span class="url-print">https://omarchy.org/manual/terminal/</span> 公式現行版、2026-12-14確認。既定端末。</li><li><a href="https://omarchy.org/manual/browsers/">Omarchy Browsers</a><span class="url-print">https://omarchy.org/manual/browsers/</span> 公式現行版、2026-12-14確認。ブラウザー選択。</li><li><a href="https://omarchy.org/manual/system-snapshots/">Omarchy System snapshots</a><span class="url-print">https://omarchy.org/manual/system-snapshots/</span> 公式現行版、2026-12-14確認。新規UEFIと既存環境で復旧方法が異なる。</li><li><a href="https://github.com/omacom/omarchy-iso/blob/quattro/docs/usb-boot.md">Omarchy ISO：起動媒体互換情報</a><span class="url-print">https://github.com/omacom/omarchy-iso/blob/quattro/docs/usb-boot.md</span> 2026-12-14確認。4.6.0以降のパーティション構成・固定型USBドライブ。</li><li><a href="https://github.com/omacom/omarchy-iso">Omarchy ISOの仕組み</a><span class="url-print">https://github.com/omacom/omarchy-iso</span> 2026-12-14確認。同梱オフライン資材、ライブとの差。</li><li><a href="https://omarchy.org/manual/ai/">Omarchy AI</a><span class="url-print">https://omarchy.org/manual/ai/</span> 2026-12-14確認。Omarchy標準のAI操作；項目の要件は個別に確認。</li></ol></section>
+</main><footer class="wrapper"><p>Linux Power Lab · Omarchy &amp; Linux Reference v0.2 · 実機の型番、無線、起動、物理iPhoneは未確認。</p></footer>
+<script id="guide-data" type="application/json">{"chapters":[{"id":"overview","title":"01 OmarchyとLinuxの全体像","blocks":[{"id":"overview-stack","kind":"paragraph","title":"仕組みを3層に分ける","text":"Linuxはカーネル、Arch LinuxはOSの土台、OmarchyはArchとHyprlandを使うデスクトップ環境・アプリ・運用手順をまとめたものです。画面が出ること、ネットが通ること、作業が保存されることは別に確認します。"},{"id":"overview-scope","kind":"paragraph","title":"この手引きの対象","text":"2026年12月14日確認の安定版 Omarchy 4.6.1 x86。Ryzen 7 7700・RTX 5060 8GB・RAM 32GBの新PCはx86を選びます。RTX 5060搭載でも、ARM用のRTX Spark版ではありません。現物の起動・無線・暗号化解除・GPUは未試験です。"}],"reference_label":"REF-01"},{"id":"prep","title":"02 到着前の準備","blocks":[{"id":"prep-day1","kind":"paragraph","title":"12月16日：最初に行うこと","text":"手引きPDFをiPhoneの「ファイル」へ保存し、別アプリから機内モードで開けるか確認。USB有線または2.4GHzレシーバー付きキーボード、モニター、LANケーブルを用意します。到着後は「機器接続 → UEFI → ライブ起動 → ネット・画面・入力 → 1TBを再確認 → インストール → 2TBを外して起動確認」の順。ライブまでで切り上げても構いません。"},{"id":"prep-media","kind":"paragraph","title":"2台のSSDの役割を紙に書く","text":"外付け2TB＝一時起動媒体、内蔵1TB＝新PCの導入先。Windows機の内蔵ディスクは一切書き換えません。起動媒体の作成は2TB全体を消す可能性があるため、空または退避と復元確認済みに限ります。別の書き込み可能なPCでISOを用意できず、新PCもOSなしなら、その場では進めません。別の小容量USBメモリーを使えば2TBを消さずに済みます。"},{"id":"prep-hash","kind":"command","title":"ダウンロードが正しいか照合","text":"WindowsのPowerShellで、ISOをユーザーのDownloads直下へ記載ファイル名で保存した場合のコマンドです。ファイル名が違う場合は先に確認し、該当ファイルを指定します。 SHA-256は取得時の同一性確認です。公開元の真正性を別途検証する場合は公式配布の署名・鍵指紋を照合します。","command":"Get-FileHash \"$HOME\\Downloads\\omarchy-4.6.1-x86.iso\" -Algorithm SHA256","expected":"Hash欄（英字の大小は不問）：9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594","stop":"64桁全体が公式リリース掲載値と一致しない、または意図したファイルを指しているか不明なら書き込み禁止。","platform":"Windows PowerShell（準備用PC）"}],"reference_label":"REF-02"},{"id":"hardware","title":"03 開梱・機器接続","blocks":[{"id":"hardware-wiring","kind":"paragraph","title":"最小構成で画面を出す","text":"電源を入れる前に、モニターを背面のRTX 5060側のHDMI/DisplayPortへ接続し、モニターの入力を合わせます。次にUSB有線キーボード・マウス、必要なら有線LAN。無線USB子機は機種名・USB IDを記録できる状態で準備し、他の外付けディスクは外しておきます。"},{"id":"hardware-noimage","kind":"paragraph","title":"画面が出ないとき","text":"モニターの電源・入力・ケーブルを見直し、別ポートやケーブルを1項目ずつ試します。初回の起動待ちは機器の案内を優先。異臭、異音、破損、電源断の反復があれば作業停止。正常な画面が確認できるまでディスク作業はしません。"}],"reference_label":"REF-03"},{"id":"uefi","title":"04 BIOS・UEFI","blocks":[{"id":"uefi-check","kind":"paragraph","title":"新PCの設定だけ確認","text":"マザーボードの型番と起動メニューのキーは未確認です。起動画面やメーカー説明書で確認し、一時起動メニューでUEFIの外付け媒体を選びます。同じ媒体が2行あればUEFIの方を優先し、Legacy/CSMに切り替えません。変更前の設定は写真・メモで控えます。"},{"id":"uefi-security","kind":"paragraph","title":"Secure BootとTPMを混同しない","text":"現行公式ISOを起動するには、対象の新PCでSecure Bootを一時的に無効化するよう公式手順に記載があります。TPM 2.0は有効のまま。TPMの初期化・Secure Bootキーの消去・既存OSがある別PCの設定変更はしないでください。既存OSや回復キーへの影響が不明なら中断します。インストール後のSecure Bootは別工程です。"},{"id":"uefi-mode","kind":"command","title":"ライブ起動がUEFIか確認","text":"端末でEFI情報ディレクトリーの有無を確認する読み取りコマンドです。","command":"ls -d /sys/firmware/efi","expected":"/sys/firmware/efi が表示される。","stop":"パスがない、または確認できないときは導入せず、起動メニューからUEFIラベルの媒体を選び直す。","platform":"Omarchyライブ端末"}],"reference_label":"REF-04"},{"id":"boot","title":"05 起動媒体・ライブ環境","blocks":[{"id":"boot-writing","kind":"paragraph","title":"Rufusの書き込み先は外付け2TBのみ（消去）","text":"準備用WindowsではRufusを使用。ISO選択前に、外付けを接続した前後の機器名・容量を見比べます。外付けSSDが非表示なら、公式FAQにある「List USB Hard Drives」を使う場合に限り一覧を広げ、再び機器を確認。書き込み開始前に対象の名前・容量・物理的な接続を三点照合します。一つでも曖昧なら開始しません。Ventoyも初回に消去を伴い、4.6.1での実機確認がないため第一候補にしません。 4.6系は固定型USBドライブからのUEFI起動を考慮していますが、外付け2TBのケース・接続方式の相性は実機未試験です。"},{"id":"boot-live","kind":"paragraph","title":"Spaceでライブに入る（非インストール）","text":"新PCで起動媒体を選び、Omarchyインストーラーの歓迎画面でSpace（空白キー）を1回押します。デスクトップを目印に、有線キーボード・画面・USB無線LAN・ネットワークを試します。想定外の画面ならインストールを開始せず、媒体と版を見直します。ライブで行った設定は本体に引き継がれると見なしません。"},{"id":"boot-disks","kind":"command","title":"1TBと2TBを読み取りだけで見分ける","text":"MODEL・TRAN・SIZEを実物やカタログと照合します。ディスク名だけで判断しません。1TBは約931GiB、2TBは約1.82TiBと表示されることがあります。","command":"lsblk -d -o NAME,SIZE,MODEL,TRAN","expected":"内蔵1TBと外付けUSB 2TBが別行。名前・容量・接続方法と役割が一致。","stop":"同じ容量が複数、型番が空で区別できない、期待しないディスクが見える場合はインストールしない。","platform":"Omarchyライブ端末"}],"reference_label":"REF-05"},{"id":"network","title":"06 ネットワーク接続・障害切り分け","blocks":[{"id":"network-ui","kind":"paragraph","title":"4.6はNetworkManager","text":"トップバーのネットワーク、またはSuper＋Ctrl＋N。端末なら nmtui で接続画面を開けます。古いiwctl手順と混ぜません。まず同じ設置場所で親機のSSIDが見えるか試します。WLAN子機とマザーボードの型番は現物確認後に記録。下の診断はUSB→ドライバー→電波→IP→DNS→HTTPSの順です。"},{"id":"network-usb","kind":"command","title":"USB子機は列挙されているか","text":"子機を差す前後の一覧を見比べ、増えた行のUSB ID（VID:PID）を控えます。良好なUSB認識だけではWi-Fiドライバーの動作は確認できません。","command":"lsusb","expected":"差したときだけ現れるUSB機器の行。例：ID xxxx:yyyy。","stop":"出力例のIDは入力しない。増えなければ別USBポートを試し、ドライバー推定は中断。","platform":"Omarchy端末"},{"id":"network-device","kind":"command","title":"Wi-Fiインターフェースはあるか","text":"NetworkManagerにWi-Fiが見えているか確認します。","command":"nmcli device status","expected":"TYPEにwifiの行。STATEがdisconnectedでも認識はしています。","stop":"USB IDは見えるがwifi行がないなら、子機のIDとカーネル・ドライバー対応を調べる。有線へ退避。未確認ドライバーを導入しない。","platform":"Omarchy端末"},{"id":"network-scan","kind":"command","title":"SSIDと信号を見る","text":"アクセスポイント（無線親機）の検出と信号欄を確認します。出た一覧は周辺のSSIDを含むので、そのまま公開しません。","command":"nmcli device wifi list","expected":"SSIDとSIGNALの一覧。自宅SSIDが対象。","stop":"自宅SSIDが見えない、または接続が不安定なら同じ子機を親機近くで比較。USB未認識、電波不足、対応帯域不足を混同しない。","platform":"Omarchy端末"},{"id":"network-address","kind":"command","title":"IPアドレスを見る","text":"SSIDとの接続成立後、対象インターフェースのアドレスを確認します。","command":"ip -br address","expected":"対象に有効なアドレス。家庭用IPv4なら192.168.x.x等の例が一般的。IPv6も利用可。","stop":"IPv4が自己割当169.254.x.xだけ、またはリンクローカルだけで接続できないときはDHCPとゲートウェイを確認する。","platform":"Omarchy端末"},{"id":"network-route","kind":"command","title":"既定経路を確認する","text":"IPv4の既定ゲートウェイがあるかを確認します。IPv6専用環境なら同等のIPv6経路を別途確認します。","command":"ip route","expected":"default via に続いてゲートウェイとインターフェース（IPv4利用時）。","stop":"IPv4接続前提なのにdefault行がない場合、DNSよりルーター・DHCPを先に確認する。","platform":"Omarchy端末"},{"id":"network-dns","kind":"command","title":"名前解決だけ確認する","text":"公式サイトのホスト名を問い合わせます。キャッシュの応答もあり得るため、インターネット接続の最終判定ではありません。","command":"getent hosts omarchy.org","expected":"アドレスと omarchy.org が表示される。","stop":"既定経路はあるがここで止まるならDNSを疑う。","platform":"Omarchy端末"},{"id":"network-https","kind":"command","title":"HTTPSで実際の到達を確認する","text":"10秒で打ち切る読み取り確認。HTTPコードとTLSエラーを観察します。","command":"curl -I --max-time 10 https://omarchy.org","expected":"200や3xxなどの応答行。200未満や4xx等も通信成立とページ取得可否を分けて読む。","stop":"タイムアウトや証明書エラーの場合はネット・時刻・認証画面を確認。証明書検査を無効化しない。","platform":"Omarchy端末"}],"reference_label":"REF-06"},{"id":"install","title":"07 Omarchyインストール","blocks":[{"id":"install-before","kind":"paragraph","title":"消去に進める条件","text":"ライブで画面・キーボードが使え、ネット接続の見通しがある。外付け2TBが起動媒体、内蔵1TBが消去先と特定できている。内蔵1TBに必要な既存データがないと確認済み。暗号化解除に使えるキーボードと、第三者に見せず保管できるパスフレーズを準備。どれかが欠ければライブ確認までで停止します。 公式ISOにオフライン資材がありますが、さまざまな構成でネットなしに完了できるとはみなしません。ネット障害はまず安全に切り分けます。"},{"id":"install-do","kind":"paragraph","title":"内蔵1TBへの全ディスク導入（消去）","text":"ライブからインストーラーへ戻れない場合は、起動媒体でもう一度起動し、今回はSpaceでライブに入らず案内を進めます。キーボード配列を現物に合わせてから入力。最後の対象一覧で1TBの識別情報を再照合して確認するまで確定しません。全ディスク方式は対象を消去し暗号化します。2TBは起動中に抜かず、完了後に電源を落としてから外します。"},{"id":"install-after","kind":"paragraph","title":"USBを外して初回起動","text":"外付け2TBを外した状態で内蔵1TBから起動し、暗号化解除とデスクトップを確認。無線を使う場合は再接続、ディスプレイ・入力・音を確認します。起動できない、解除に失敗する、暗号化の状態が不明なら、再フォーマットやTPM消去をせず状態を記録します。"}],"reference_label":"REF-07"},{"id":"japanese","title":"08 日本語環境","blocks":[{"id":"jp-config","kind":"paragraph","title":"表示と入力と物理配列を別々に設定","text":"表示言語はOmarchyメニュー Setup → Region → Language。入力方式は Setup → Keyboard → Input Methods から日本語（Mozc）を選択。Super＋Iで設定済みの入力方式を循環します。JIS/USの物理配列は別の設定で、見た目が日本語でも配列や変換が正しいとは限りません。"},{"id":"jp-test","kind":"paragraph","title":"保存前に3つの文字を照合","text":"無題のテキスト編集欄で、半角英数（abc-_/）、かな→漢字変換、数字を確認します。端末コマンドは英数入力で、全角空白や長音ーをハイフンの代わりにしません。暗号化解除画面ではIMEを前提にしないでください。"}],"reference_label":"REF-08"},{"id":"desktop","title":"09 デスクトップ操作","blocks":[{"id":"desktop-keys","kind":"paragraph","title":"Winキー＝Super、Enter＝Return","text":"Super＋Space＝Omarchyメニュー。Super＋Return＝端末。Super＋Shift＋Return＝ブラウザー。左Winキーを押したまま次のキーを押し、全部離す。インストーラー歓迎画面のSpace単独とは異なります。キーが反応しないときは配列、Fn、ライブと導入済みで画面が違う可能性を確認。"},{"id":"desktop-apps","kind":"paragraph","title":"まず使う道具","text":"4.6の新規構成ではFoot（端末）、Chrome（ブラウザー）、Plain（設定・テキスト編集の既定）、Neovimなどが基準。導入済み環境で実際のアイコン・起動可否を確認します。端末ではコマンド実行中の Ctrl＋C は中断になり得るので、コピー操作と混同しません。クリップボード確認は無害な文字を未保存エディターに貼って照合。"}],"reference_label":"REF-09"},{"id":"gpu","title":"10 NVIDIA・GPU環境","blocks":[{"id":"gpu-scope","kind":"paragraph","title":"RTX 5060の対応表と実機を分ける","text":"NVIDIA公式Linux x64対応製品一覧にRTX 5060を確認。Omarchy側のモジュールは配布経路に任せ、NVIDIAの単体 .run インストーラーを重ねません。画面が出てもGeForceが演算可能とは限らないので、再起動後に次の確認をします。"},{"id":"gpu-smi","kind":"command","title":"GPUとドライバーの見え方を確認","text":"追加インストール不要の診断を先に試します。","command":"nvidia-smi","expected":"製品名 GeForce RTX 5060、Driver Version、約8GB規模のVRAMが表示される。","stop":"GPUが出ない、コマンドがない、ドライバーとの通信に失敗なら、版とエラーを記録。上書き導入はせず、画面接続、Omarchy標準ドライバーとライブ時との差を確認。","platform":"導入済みOmarchy端末"}],"reference_label":"REF-10"},{"id":"commands","title":"11 Linux基本コマンド","blocks":[{"id":"commands-typing","kind":"paragraph","title":"iPhoneを見ながら1行ずつ","text":"コマンド欄の文字だけ手入力し、出力例と説明は打ちません。英数入力を選び、空白は半角スペース。見た目の折り返し位置ではEnterを押さず、行末で1回押します。記号は `-` が半角ハイフン、`/` がスラッシュ。プロンプトの `$` はコマンドに含まれる場合以外は打ちません。"},{"id":"commands-pwd","kind":"command","title":"現在地を確認","text":"変更を行わず、作業ディレクトリーを表示します。","command":"pwd","expected":"例：/home/ユーザー名。ライブと導入済みでは場所が違ってよい。","stop":"意図しない作業場所なら編集・インストール前にパスを確認する。","platform":"Omarchy端末"},{"id":"commands-ls","kind":"command","title":"作業場所の内容を確認","text":"現在地のファイルを長い形式で表示します。","command":"ls -l","expected":"パーミッション・所有者・名前などの一覧。空なら total 0 のみの場合があります。","stop":"内容が想定外なら変更せず pwd を再確認する。","platform":"Omarchy端末"}],"reference_label":"REF-11"},{"id":"dev","title":"12 プログラミング開発環境","blocks":[{"id":"dev-first","kind":"paragraph","title":"環境が安定してから開発を開始","text":"作業用の新しいディレクトリーと、学習用リポジトリを用意してから着手。Omarchyの開発ツール案内ではNode.js・uvが含まれ、VS Code/Zedは必要に応じて選択。既存のWindows作業を移行せず、同じソースを再取得できる形にして版を記録します。"},{"id":"dev-git","kind":"command","title":"Gitが利用可能か確認","text":"実行ファイルの版だけ表示します。clone・push・認証変更は行いません。","command":"git --version","expected":"例：git version 2.x.y。実際の版を記録。","stop":"コマンドがなければ導入案内を確認。インストール直後は開発より起動と保存を優先。","platform":"Omarchy端末"},{"id":"dev-node","kind":"command","title":"Node.jsの版を確認","text":"教材とプロジェクトの指定版を比べます。","command":"node --version","expected":"例：v24.x.y。指定版と違えば切り分け材料にする。","stop":"違う版でも直ちに全体を更新しない。プロジェクト固有の版指定を確認。","platform":"Omarchy端末"}],"reference_label":"REF-12"},{"id":"ai","title":"13 ローカルAI","blocks":[{"id":"ai-first","kind":"paragraph","title":"最初は小さいモデルで基準を作る","text":"4.6にはローカルモデルへの入口がありますが、Ollamaなどの導入はネット、GPU、ディスク、更新の正常確認後。VRAM 8GBはモデルの重み以外に実行時データやコンテキストにも使われます。量子化した小型モデルを一つ選び、GPU/CPUどちらで実行されたか、初回応答、速度、メモリを同じ条件で記録。機種名だけで性能を断定しません。"},{"id":"ai-stop","kind":"paragraph","title":"設定変更とネット公開を後回し","text":"最初はPC内のローカル利用だけ。他端末へ公開するための待受・ファイアウォール変更はしません。モデルの入手先・ライセンス・サイズを確認し、ダウンロードで空き容量が不足する場合や、GPUが見えず基準比較が成立しない場合は止めます。"}],"reference_label":"REF-13"},{"id":"devices","title":"14 Windows・iPhoneとの連携","blocks":[{"id":"devices-offline","kind":"paragraph","title":"PCが動かなくてもiPhoneから参照","text":"HTMLを保存できる場合は「ファイル」へ。添付のプレビューで操作できない、またはChatGPTへ戻りにくい場合は操作を続けず、iPhoneのホーム画面またはアプリ切替から戻ってPDFを開き直します。端末間でクリップボードは共有される前提にせず、手入力とPDFを用意します。"},{"id":"devices-data","kind":"paragraph","title":"最初は手動で1ファイルを往復","text":"無害なテキスト/JSONで転送・再読込を確認し、成功表示と実ファイルを別々に確認。LAN共有、外部公開、Memo-Nexusへの直接書込みは今回不要。SSID・鍵・シリアルの扱いを確認し、学習ノートを共有する場合は秘密情報を含めません。"}],"reference_label":"REF-14"},{"id":"backup","title":"15 バックアップ・復旧・保守","blocks":[{"id":"backup-snapshots","kind":"paragraph","title":"スナップショットは別媒体のバックアップではない","text":"Omarchyのスナップショットは更新前後の戻り道になりますが、同じ物理ドライブが故障すれば一緒に失う可能性があります。学習記録は日付別のJSONを別の保存先へ書き出し、再読込で確認します。暗号化パスフレーズやリカバリーに必要な情報は手引き・GitHubに書き込みません。 公式のシステム復元では /home は戻りません。"},{"id":"backup-transfer","kind":"paragraph","title":"外付け2TBの転用は後日（消去の可能性）","text":"内蔵だけの起動、解除、ネット、保存と復元を確認してから転用を検討。起動用媒体を失うので代替の起動・復旧手段を確保し、必要データがないと照合して別途判断します。失敗時には安易に初期化・スナップショット復元しない。発生時点・対象機器・表示を控え、読み取り確認から再開します。"},{"id":"backup-boot","kind":"command","title":"起動方式を記録する","text":"復旧手順が起動方式で異なります。導入済み環境の実際の方式を読み取ります。","command":"omarchy-boot-backend","expected":"新規UEFI導入の想定は systemd-boot。","stop":"異なる結果を直ちに変換しない。対応する公式復旧手順を選ぶ。","platform":"導入済みOmarchy端末"}],"reference_label":"REF-15"}],"network":[{"title":"第一手：USB子機で現在地を測る","text":"同じ設置場所でUSB認識、Wi-Fi機器、SSID/信号、IP、DNS、HTTPSを別々に記録。2階の親機近くでは安定・設置場所では不安定なら、ドライバーより伝搬・設置を優先して切り分けます。USB認識だけではWi‑Fi可とは判定しません。無線がソフト/ハードブロックなら rfkill list で表示を確認し、既知のスイッチや機内モードを確認します。"},{"title":"有線LAN：最初に試したい代替","text":"購入前に、手持ちのLANケーブルで親機付近にPCを仮置きして起動・導入できるか確認。2階から設置場所まで引く場合は経路・長さ・足元の安全を確保します。物理リンク、IP・DNS・HTTPSを順に試し、初回導入を無線の成否から切り離せます。"},{"title":"iPhoneテザリング：短時間の予備","text":"Wi-FiでiPhoneの共有回線につなぐにはPC側Wi-Fiが動作している必要があります。USB共有ならWi-Fi子機なしの可能性がありますが、USBデータケーブル・iPhone側の共有設定と「信頼」・Linux側の対応が必要。ライブでEthernet相当の新しい機器と疎通が出るまでは代替確定にしません。契約上限・通信量・充電を確認し、大きい更新を先送り。自分の新PC以外を信頼しないでください。"},{"title":"無線LANコンバーター：設置場所で電波が良い場合に検討","text":"PC側はEthernet、コンバーター側でWi-Fiを受けるため、LinuxのUSB子機ドライバー依存を減らせます。ただし弱い電波そのものは直りません。電波が受かる位置を先に測り、購入・設定変更は後で判断します。"},{"title":"PCを2階へ移す：まず仮設で結果を見る","text":"長いLAN配線が難しいとき、親機の近くで短い有線を使えば初期設定を切り離せます。設置・放熱・作業場所を確保。配線か常設移動かは、同じPC・同じ手順で比較したあと決めます。"},{"title":"記録欄に残す情報","text":"日時／設置場所／起動版／USB子機型番・VID:PID／マザーボード型番／接続方式／各段階のPASS・FAIL・UNKNOWN／別地点の対照／再接続結果。SSID名・MAC・シリアル・契約情報などは共有前に伏せます。"}],"sources":[{"title":"Omarchy 4.6.1 公式リリース","url":"https://github.com/omacom/omarchy/releases/tag/v4.6.1","note":"2026-12-10公開、2026-12-14確認。x86 ISOとSHA-256の版固定。"},{"title":"Omarchy 4.6.1 x86 ISO","url":"https://iso.omarchy.org/omarchy-4.6.1-x86.iso","note":"ISO配布リンク。取得値はリリースの指紋と照合（この教材ではISOを入手・書き込みしていない）。"},{"title":"Getting Started","url":"https://omarchy.org/manual/getting-started/","note":"公式現行版、2026-12-14確認。消去、暗号化、起動媒体、TPM、ライブ環境。個別公開日不明。"},{"title":"Omarchy 4.6 ニュース","url":"https://omarchy.org/news/2026/12/omarchy-4-6/","note":"2026-12公表、2026-12-14確認。4.6系のアプリ・カーネル変更。"},{"title":"Security","url":"https://omarchy.org/manual/security/","note":"公式現行版、2026-12-14確認。導入後のSecure Boot・要件。個別公開日不明。"},{"title":"Rufus FAQ","url":"https://github.com/pbatard/rufus/wiki/FAQ","note":"公式開発元、2026-12-14確認。USB外付けドライブ一覧。"},{"title":"Ventoy 初期導入・実績表","url":"https://www.ventoy.net/en/doc_start.html","note":"2026-12-14確認。初回導入でデータ消去。現行ISOの検証済みとは扱わない。"},{"title":"Ventoy 検証済みISO一覧","url":"https://www.ventoy.net/en/isolist.html","note":"2026-12-14確認。掲載版とOmarchy 4.6.1を区別。"},{"title":"Networking","url":"https://omarchy.org/manual/networking/","note":"公式現行版、2026-12-14確認。NetworkManager・接続UI。"},{"title":"Apple：インターネット共有","url":"https://support.apple.com/ja-jp/111785","note":"2026-12-14確認。共有・接続の基礎。Linuxライブでの成立を保証しない。"},{"title":"NVIDIA Linux x64：対応製品","url":"https://www.nvidia.com/en-us/drivers/details/283733/","note":"2026-12-14確認。RTX 5060の掲載のみ。Omarchyのドライバー実測ではない。"},{"title":"日本語入力：Keyboard, Mouse, Trackpad","url":"https://omarchy.org/manual/keyboard-mouse-trackpad/","note":"公式現行版、2026-12-14確認。Mozc・ショートカット。"},{"title":"Omarchy Fonts","url":"https://omarchy.org/manual/fonts/","note":"公式現行版、2026-12-14確認。CJK字形と表示の区別。"},{"title":"Omarchy Navigation","url":"https://omarchy.org/manual/navigation/","note":"公式現行版、2026-12-14確認。メニュー、端末・ブラウザーのキー。"},{"title":"Omarchy Development Tools","url":"https://omarchy.org/manual/development-tools/","note":"公式現行版、2026-12-14確認。標準・追加の開発環境。"},{"title":"Omarchy Terminal","url":"https://omarchy.org/manual/terminal/","note":"公式現行版、2026-12-14確認。既定端末。"},{"title":"Omarchy Browsers","url":"https://omarchy.org/manual/browsers/","note":"公式現行版、2026-12-14確認。ブラウザー選択。"},{"title":"Omarchy System snapshots","url":"https://omarchy.org/manual/system-snapshots/","note":"公式現行版、2026-12-14確認。新規UEFIと既存環境で復旧方法が異なる。"},{"title":"Omarchy ISO：起動媒体互換情報","url":"https://github.com/omacom/omarchy-iso/blob/quattro/docs/usb-boot.md","note":"2026-12-14確認。4.6.0以降のパーティション構成・固定型USBドライブ。"},{"title":"Omarchy ISOの仕組み","url":"https://github.com/omacom/omarchy-iso","note":"2026-12-14確認。同梱オフライン資材、ライブとの差。"},{"title":"Omarchy AI","url":"https://omarchy.org/manual/ai/","note":"2026-12-14確認。Omarchy標準のAI操作；項目の要件は個別に確認。"}]}</script>
+<script>/* Offline teaching panel. A clipboard response is scoped to this browser only. */
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const config = JSON.parse(get('guide-data').textContent);
+  const cards = config.chapters.flatMap(c => c.blocks.filter(b => b.kind === 'command' && b.command).map(b => ({...b, chapter: c.title})));
+  const select = get('manual-select'), output = get('manual-command'), status = get('manual-status');
+  const spaces = get('manual-spaces'), legend = get('manual-space-legend');
+  if (!cards.length) return;
+  let index = 0, visibleSpaces = false, sequence = 0;
+  for (const [i, card] of cards.entries()) {
+    const option = document.createElement('option');
+    option.value = String(i);
+    option.textContent = (i+1) + ' / ' + cards.length + ' · ' + card.title;
+    select.append(option);
+  }
+  function render(i) {
+    index = Math.max(0, Math.min(i, cards.length - 1));
+    const card = cards[index];
+    ++sequence;
+    select.value = String(index);
+    // Keep the raw command always selectable, even while the helper line is shown.
+    output.textContent = card.command;
+    if (visibleSpaces) {
+      legend.lastElementChild && legend.lastElementChild.classList.contains('space-example') && legend.lastElementChild.remove();
+      const example = document.createElement('code');
+      example.className = 'space-example';
+      example.textContent = card.command.replaceAll(' ', '·').replaceAll('\t', '⇥');
+      legend.append(example);
+    }
+    spaces.setAttribute('aria-pressed', String(visibleSpaces));
+    legend.hidden = !visibleSpaces;
+    get('manual-platform').textContent = '入力場所：' + (card.platform || '指定の環境');
+    get('manual-purpose').textContent = card.text;
+    get('manual-expected').textContent = card.expected || '章の説明を参照。';
+    get('manual-stop').textContent = card.stop || '表示が説明と違えば、次へ進まず照合。';
+    get('manual-prev').disabled = index === 0;
+    get('manual-next').disabled = index === cards.length-1;
+    status.textContent = '未確認：このコマンドのコピーはまだ試していません。';
+  }
+  get('manual-copy').addEventListener('click', async () => {
+    const token = ++sequence;
+    const api = navigator.clipboard;
+    if (!api || typeof api.writeText !== 'function') {
+      status.textContent = '手動コピーが必要：この表示方法ではコピー機能を利用できません。コマンドを長押しして選択するか、そのまま手入力してください。';
+      return;
+    }
+    status.textContent = '未確認：コピーの結果を待っています。';
+    try {
+      await api.writeText(cards[index].command);
+      if (token === sequence) status.textContent = 'コピー成功：このブラウザーが書き込み完了を返しました。別のPCへの転送や、貼り付け先での確認はしていません。';
+    } catch {
+      if (token === sequence) status.textContent = 'コピー失敗：ブラウザーが書き込みを許可しませんでした。長押しで選択するか、手入力してください。';
+    }
+  });
+  select.addEventListener('change', () => render(+select.value));
+  spaces.addEventListener('click', () => { visibleSpaces = !visibleSpaces; render(index); });
+  get('manual-prev').addEventListener('click', () => render(index-1));
+  get('manual-next').addEventListener('click', () => render(index+1));
+  document.querySelectorAll('.command-open').forEach(b => {
+    const i = cards.findIndex(c => c.id === b.dataset.target);
+    if (i < 0) return;
+    b.hidden = false;
+    b.addEventListener('click', () => { render(i); select.focus({preventScroll:true}); get('manual').scrollIntoView(); });
+  });
+  get('manual-ui').hidden = false;
+  render(0);
+})();
+</script>
+<script>(() => {
+'use strict';
+const mount=document.getElementById('studio'), data=document.getElementById('guide-data');
+if(!mount||!data)return;
+const MATERIAL='omarchy-linux-reference', VERSION='0.2', SCHEMA='learning-annotations/1', NOTE='learning-note/1', PREFIX='learning-studio:'+MATERIAL+':journal:', MAX=262144, LIMIT=500;
+const TOK=/^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$/;
+const guid=()=>{const a=crypto.getRandomValues(new Uint8Array(16));return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+const iso=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+const size=x=>new TextEncoder().encode(x).length;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const keys=(o,req)=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===req.length&&req.every(k=>own(o,k));
+const token=x=>typeof x==='string'&&TOK.test(x);
+const fields=['revisionId','parent','annotationId','materialId','materialVersion','blockId','createdAt','updatedAt','text','deleted'];
+const normalized=o=>{
+if(!keys(o,fields)||!token(o.revisionId)||!(o.parent===null||token(o.parent))||!token(o.annotationId)||!token(o.materialId)||!token(o.materialVersion)||!token(o.blockId)||!iso(o.createdAt)||!iso(o.updatedAt)||o.createdAt>o.updatedAt||typeof o.text!=='string'||o.text.length>4000||typeof o.deleted!=='boolean'||(o.deleted?o.text!=='':!o.text.trim()))throw Error('注釈の項目・形式が不正です。');
+return Object.fromEntries(fields.map(k=>[k,o[k]]));
+};
+const canonical=o=>JSON.stringify(o);
+const envelope=rows=>({schema:SCHEMA,revisions:rows});
+const parse=raw=>{
+if(typeof raw!=='string'||size(raw)>MAX)throw Error('JSONは256 KiB以内にしてください。');
+const o=JSON.parse(raw);
+if(!keys(o,['schema','revisions'])||o.schema!==SCHEMA||!Array.isArray(o.revisions)||o.revisions.length>LIMIT)throw Error('未対応の注釈JSONです。');
+return o.revisions.map(normalized);
+};
+function merge(...lists){
+const map=new Map;
+for(const r of lists.flat()){
+const old=map.get(r.revisionId);
+if(old && canonical(old)!==canonical(r))throw Error('同一改訂IDに異なる内容があります。全体を拒否しました。');
+map.set(r.revisionId,r);
+}
+const rows=[...map.values()];
+if(rows.length>LIMIT||size(canonical(envelope(rows)))>MAX)throw Error('この試作の上限（500改訂・256 KiB）を超えます。');
+const roots=new Map;
+for(const r of rows){
+ if(r.parent===null){
+   if(roots.has(r.annotationId))throw Error('一つの注釈IDに複数の初版があるため、全体を拒否しました。');
+   if(r.deleted)throw Error('削除だけの初版は登録できません。');
+   roots.set(r.annotationId,r.revisionId);
+ }else{
+   const p=map.get(r.parent);
+   if(!p||p.deleted||['annotationId','materialId','materialVersion','blockId','createdAt'].some(k=>p[k]!==r[k])||p.updatedAt>r.updatedAt)throw Error('親改訂または出典が一致しません。全体を拒否しました。');
+ }
+ let v=r;const seen=new Set();
+ while(v?.parent!==null&&v){if(seen.has(v.revisionId))throw Error('循環した改訂を拒否しました。');seen.add(v.revisionId);v=map.get(v.parent);}
+}
+return rows.sort((a,b)=>a.revisionId<b.revisionId?-1:a.revisionId>b.revisionId?1:0);
+}
+const heads=rows=>{const used=new Set(rows.map(r=>r.parent));return rows.filter(r=>!used.has(r.revisionId));};
+const node=(tag,txt)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;return n};
+const btn=(txt,fn)=>{const b=node('button',txt);b.type='button';b.addEventListener('click',fn);return b};
+const group=(title,control)=>{const l=node('label',title+' ');l.append(control);return l};
+const studio=node('div');studio.className='learning-studio';
+const status=node('p','未保存操作なし。');status.setAttribute('role','status');
+const error=node('p');error.setAttribute('role','alert');
+const persistence=node('p','保存先の確認前です。');
+const picker=node('select'), notes=node('textarea'), cards=node('ul'), fieldsPanel=node('div'), preview=node('textarea'), template=node('select'), kind=node('select'), noteSources=node('div'), importFile=node('input'), importSummary=node('p');
+const sections=new Map;
+let local=[], pending=[], editing=null, incoming=null, baseAtPreview=null, output=null, dirty=false, lastBlock=null;
+try {
+const g=JSON.parse(data.textContent);
+for(const c of g.chapters)for(const b of c.blocks){
+if(!token(b.id)||sections.has(b.id))throw Error('教材のブロックIDが欠落または重複しています。');
+sections.set(b.id,{...b,chapter:c.title,chapterId:c.id});
+const opt=node('option',c.title+' / '+b.title);opt.value=b.id;picker.append(opt);
+}
+if(!sections.size)throw Error('教材ブロックがありません。');
+lastBlock=picker.value;
+}catch(e){mount.append(node('p','注釈画面を開始できません。教材はそのまま読めます。 '+e.message));return}
+const quarantine=r=>r.materialId!==MATERIAL||r.materialVersion!==VERSION||!sections.has(r.blockId);
+const protect=(value)=>{const s=String(value??'');return s.split('\n').map(x=>x.replace(/([\\`*_{}\[\]()<>#+.!|~-])/g,'\\$1')).join('\n');};
+function set(s,e=''){status.textContent=s;error.textContent=e}
+function read(){
+ const st=window.localStorage, a=[];
+ const scan=()=>{const k=[];for(let i=0;i<st.length;i++){const key=st.key(i);if(key?.startsWith(PREFIX))k.push(key);}return [...new Set(k)].sort();};
+ const names=scan();if(names.length>LIMIT)throw Error('ブラウザー内の保存件数が試作上限を超えています。');
+ for(const k of names){const s=st.getItem(k);if(s===null)throw Error('照合中に保存先が変更されました。再取得してください。');a.push(parse(s));}
+ if(canonical(names)!==canonical(scan()))throw Error('照合中に他のタブが保存しました。再取得してください。');
+ return merge(...a);
+}
+function dest(){
+ const scope=location.protocol==='file:'?'ローカルHTML（ブラウザーによって保存不可・別扱い）':location.origin;
+ return '保存先：このブラウザーの localStorage（'+scope+'）。永続性・端末間同期・アプリ埋め込み内は未保証。大切な記録はJSONを別途保管。';
+}
+function reload(initial=false){
+ try{local=read();persistence.textContent=dest()+' 再取得：'+local.length+'改訂。';set(initial?'保存先を読み取りました。':'ブラウザー保存を読み直しました。編集中の入力は保持しています。');}
+ catch(e){persistence.textContent=dest()+' 読み取り不可／未確認。';set('未確認。既知の画面内データは保持しています。',e.message);}
+ render();
+}
+function all(){return merge(local,pending);}
+function currentBlock(id){
+ if(!sections.has(id))return;
+ picker.value=id;lastBlock=id;editing=null;notes.value='';notes.focus();render();
+}
+mount.addEventListener('learning-target',ev=>{if(!dirty)currentBlock(ev.detail?.blockId);else set('ブロックを切り替えませんでした。','編集中の注釈を追加するか、取消してください。');});
+studio.append(node('h2','学習注釈・ノート工房（限定試作）'),node('p','教材本文は変更しません。注釈は教材版・ブロックに固定されます。正確な文字範囲、図の上への書き込み、手書き、Memo-Nexus接続は未実装。'),persistence,status,error);
+notes.rows=4;notes.maxLength=4000;notes.placeholder='生のテキストとして保持。パスワード等は書かないでください。';
+notes.addEventListener('input',()=>{dirty=true;set('未保存の入力があります。')});
+const stage=btn('注釈の追加・編集を作業中の記録へ',()=>{
+ try{
+ const val=notes.value;if(!val.trim()||val.length>4000)throw Error('1〜4000文字の注釈を入力してください。');
+ const now=new Date().toISOString(), old=editing?all().find(r=>r.revisionId===editing):null;
+ if(editing&&(!old||!heads(all()).some(r=>r.revisionId===old.revisionId)||quarantine(old)||old.deleted))throw Error('編集元が変わりました。入力を控え、一覧から選び直してください。');
+ const r=old?{...old,revisionId:guid(),parent:old.revisionId,updatedAt:now,text:val}:{revisionId:guid(),parent:null,annotationId:guid(),materialId:MATERIAL,materialVersion:VERSION,blockId:picker.value,createdAt:now,updatedAt:now,text:val,deleted:false};
+ const checked=normalized(r);merge(local,pending,[checked]);pending.push(checked);
+ editing=null;notes.value='';dirty=false;set('作業中の記録に反映。ブラウザーへは未保存です。');render();
+ }catch(e){set('注釈を反映していません。',e.message)}
+});
+const cancel=btn('編集中の入力を取消',()=>{editing=null;notes.value='';dirty=false;set('編集中の入力を取り消しました。作業中の記録は保持。');render()});
+studio.append(group('教材ブロック',picker),group('個人注釈（4,000文字以内）',notes),stage,cancel,node('h3','注釈一覧'),cards);
+picker.addEventListener('change',()=>{if(editing||dirty){picker.value=lastBlock;set('編集中は出典を変えられません。','注釈を反映または取消してください。');}else{lastBlock=picker.value;render();}});
+function render(){
+ invalidateNote();
+ let rows;
+ try{rows=heads(all())}catch(e){set('注釈一覧の照合に失敗しました。',e.message);return;}
+ cards.replaceChildren();
+ const counts=new Map;
+ for(const r of rows)counts.set(r.annotationId,1+(counts.get(r.annotationId)??0));
+ for(const r of rows) {
+ const conflict=counts.get(r.annotationId)>1;
+ if(r.deleted&&!conflict)continue;
+ const li=node('li');const q=quarantine(r);
+ li.append(node('strong',(q?'参照保留｜':'')+(conflict?'競合候補｜':'')+(r.deleted?'削除改訂｜':'')+(q?r.blockId:sections.get(r.blockId).title)),node('p',r.deleted?'削除記録（他の候補は保持）':r.text),node('small',r.materialId+' @ '+r.materialVersion+' / '+r.blockId+'　更新 '+r.updatedAt));
+ if(!q&&!r.deleted&&!conflict){
+ li.append(btn('編集',()=>{if(dirty){set('編集中の入力を反映または取消してください。');return;}editing=r.revisionId;picker.value=r.blockId;lastBlock=r.blockId;notes.value=r.text;invalidateNote();notes.focus();set('注釈を編集中。まだ変更は保存されていません。');}),btn('削除を準備',()=>{
+ try{const expected=r.revisionId;const confirmBtn=btn('この注釈の削除を作業中の記録に追加',()=>{
+ try{if(dirty||editing)throw Error('編集中の注釈を反映または取消してください。');
+ if(!heads(all()).some(x=>x.revisionId===expected))throw Error('対象が変わりました。');
+ const del=normalized({...r,revisionId:guid(),parent:expected,updatedAt:new Date().toISOString(),text:'',deleted:true});merge(local,pending,[del]);pending.push(del);set('削除は未保存です。過去改訂は履歴に残ります。');render();
+ }catch(e){set('削除を反映していません。',e.message)}
+ });li.append(confirmBtn);confirmBtn.focus();}catch(e){set('削除を準備できません。',e.message)}
+ }));
+ }
+ cards.append(li);
+ }
+ if(!cards.children.length)cards.append(node('li','注釈はありません。'));
+ noteSources.replaceChildren();
+ for(const r of rows.filter(r=>!r.deleted&&!quarantine(r)&&counts.get(r.annotationId)===1)){
+ const c=node('input');c.type='checkbox';c.value=r.revisionId;
+ noteSources.append(group(sections.get(r.blockId).title+'：'+r.text.slice(0,45),c));
+ }
+ studio.querySelector('[data-working]').textContent='作業中の未保存改訂：'+pending.length+'件'+(dirty?'／未反映の入力あり':'')+'。';
+}
+const working=node('p');working.dataset.working='';
+studio.append(working);
+studio.append(btn('ブラウザーに保存し、再取得・照合',()=>{
+ if(dirty){set('未反映の入力は保存できません。','先に注釈を作業中の記録へ反映するか、取消してください。');return;}
+ if(!pending.length){set('新たに保存する改訂はありません。');return;}
+ let attempted=false;
+ try{
+ const st=window.localStorage, remote=read(), checked=merge(remote,pending);
+ const remoteIds=new Set(remote.map(r=>r.revisionId));const delta=checked.filter(r=>!remoteIds.has(r.revisionId));
+ const raw=canonical(envelope(delta));
+ if(delta.length){
+ const key=PREFIX+guid();if(st.getItem(key)!==null)throw Error('保存識別子が衝突しました。再試行してください。');
+ attempted=true;st.setItem(key,raw);if(st.getItem(key)!==raw)throw Error('保存したバイト列を同じ値として読み直せません。');
+ }
+ const back=read();const actual=new Map(back.map(r=>[r.revisionId,canonical(r)]));
+ if(!pending.every(r=>actual.get(r.revisionId)===canonical(r)))throw Error('保存した改訂の再取得結果が一致しません。');
+ local=back;pending=[];persistence.textContent=dest()+' 再取得照合：'+new Date().toISOString()+'、'+back.length+'改訂。';
+ const hv=heads(back), conflict=new Set(hv.map(r=>r.annotationId)).size!==hv.length;
+ set(conflict?'保存・再取得照合済み。ただし競合枝あり。自動採用しません。':'保存・再取得照合済み。再起動・物理媒体への永続性は未確認。');render();
+ }catch(e){set(attempted?'保存の確定状況は未確認。未保存作業は保持しています。':'今回の保存は確定していません。未保存作業は保持しています。',e.message);}
+}),btn('ブラウザーから再取得',()=>reload()));
+window.addEventListener('storage',e=>{if(e.key===null||e.key?.startsWith(PREFIX))set('別タブの変更を検知。自動上書きしません。必要なら再取得してください。')});
+function download(text,filename,mime){
+ const a=node('a'), u=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));a.href=u;a.download=filename;studio.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+}
+studio.append(node('h3','注釈のJSON退避・復元'),btn('作業中も含めた注釈JSONを書き出す',()=>{try{
+ if(dirty)throw Error('未反映の入力はJSONに含まれません。先に反映または取消してください。');
+ download(JSON.stringify(envelope(all()),null,0),'omarchy-annotations.json','application/json');set('JSONのダウンロードを要求しました。保存先は端末側で確認してください。');
+ }catch(e){set('書き出せませんでした。',e.message)}}));
+importFile.type='file';importFile.accept='.json,application/json';
+let ticket=0;
+function invalidateImport(){incoming=null;baseAtPreview=null;importSummary.textContent='';}
+importFile.addEventListener('change',async()=>{const req=++ticket;invalidateImport();const f=importFile.files?.[0];if(!f)return;
+ try{
+ if(f.size>MAX)throw Error('JSONは256 KiB以内にしてください。');
+ const raw=await f.text();if(req!==ticket)return;const input=parse(raw), before=all(), after=merge(before,input);
+ incoming=input;baseAtPreview=canonical(envelope(before));const current=heads(after), counts=new Set(current.map(r=>r.annotationId)).size;
+ importSummary.textContent='確認候補：追加 '+(after.length-before.length)+'改訂、参照保留 '+current.filter(quarantine).length+'件、競合枝 '+(current.length-counts)+'件。既存改訂は消しません。';set('内容の形式を確認しました。まだ取り込んでいません。');
+ }catch(e){if(req===ticket)set('不正または未対応のJSONです。既存記録は変更しません。',e.message)}
+});
+studio.append(group('注釈JSON（ノートJSONとは別形式）',importFile),importSummary,btn('確認候補を作業中の記録に追加',()=>{
+ try{if(!incoming)throw Error('先に注釈JSONを選んでください。');
+ if(dirty)throw Error('入力中の注釈を先に反映または取消してください。');
+ const base=all();if(canonical(envelope(base))!==baseAtPreview)throw Error('確認後に作業記録が変わりました。ファイルを選び直してください。');
+ const after=merge(base,incoming), known=new Set(base.map(r=>r.revisionId));pending.push(...after.filter(r=>!known.has(r.revisionId)));invalidateImport();importFile.value='';
+ set('追加候補を作業中の記録へ反映。ブラウザーへは未保存です。');render();
+ }catch(e){set('取り込んでいません。',e.message)}
+}));
+const templates={
+ study:['学習ノート',['要点','自分の言葉で説明','次の確認事項']],
+ experiment:['実験・検証ノート',['目的','実行前の予想','実行結果','考察','次の確認事項']],
+ recovery:['障害・復旧記録',['症状','環境','切り分け','対応','再確認・残件']],
+ review:['復習カード',['問い','答え','次の復習']]
+};
+for(const [k,[name]] of Object.entries(templates)){const o=node('option',name);o.value=k;template.append(o)}
+for(const [k,n] of [['md','Markdown'],['txt','プレーンテキスト'],['json','JSON']]){const o=node('option',n);o.value=k;kind.append(o)}
+let inputs=[];
+function form(){
+ inputs=templates[template.value][1].map(label=>{const v=node('textarea');v.rows=2;v.maxLength=1500;v.addEventListener('input',invalidateNote);return [label,v]});
+ fieldsPanel.replaceChildren(...inputs.map(([l,e])=>group(l,e)));invalidateNote();
+}
+preview.readOnly=true;preview.rows=10;preview.setAttribute('aria-label','生成前プレビュー');
+const useText=node('input'), useCommand=node('input'), useRef=node('input');for(const i of [useRef,useText,useCommand])i.type='checkbox';useRef.checked=true;
+function invalidateNote(){output=null;preview.value='';}
+template.addEventListener('change',form);kind.addEventListener('change',invalidateNote);picker.addEventListener('change',invalidateNote);
+noteSources.addEventListener('change',invalidateNote);[useRef,useText,useCommand].forEach(x=>x.addEventListener('change',invalidateNote));
+function makeNote(){
+ const b=sections.get(picker.value), selected=new Set([...noteSources.querySelectorAll(':checked')].map(x=>x.value));
+ const note={schema:NOTE,template:template.value,title:templates[template.value][0],generatedAt:new Date().toISOString(),fields:Object.fromEntries(inputs.map(([l,e])=>[l,e.value])),sources:[],annotations:[]};
+ if(b&&(useRef.checked||useText.checked||useCommand.checked)){
+ const r={materialId:MATERIAL,materialVersion:VERSION,sectionId:b.chapterId,blockId:b.id,title:b.title};
+ if(useText.checked)r.explanation=b.text;
+ if(useCommand.checked&&typeof b.command==='string')r.command=b.command;
+ note.sources.push(r);
+ }
+ for(const r of heads(all())) if(selected.has(r.revisionId)&&!r.deleted&&!quarantine(r))note.annotations.push({...r});
+ return note;
+}
+function textNote(n,md){
+ const enc=md?protect:x=>String(x??'');
+ const h=md?'## ':'';
+ const sections=[(md?'# ':'')+enc(n.title),...Object.entries(n.fields).map(([k,v])=>h+enc(k)+'\n'+enc(v))];
+ for(const r of n.sources)sections.push(h+enc('教材参照：'+r.title)+'\n'+enc(r.materialId+' @ '+r.materialVersion+' / '+r.sectionId+' / '+r.blockId)+(r.explanation?'\n'+enc(r.explanation):'')+(r.command?'\n'+enc('コマンド：'+r.command):''));
+ for(const r of n.annotations)sections.push(h+'個人注釈\n'+enc(r.materialId+' @ '+r.materialVersion+' / '+r.blockId)+'\n'+enc(r.text));
+ return sections.join('\n\n')+'\n';
+}
+studio.append(node('h3','学習ノートを組み立てる'),group('テンプレート',template),fieldsPanel,group('選んだ教材の参照IDを含める',useRef),group('選んだ教材の解説を含める',useText),group('選んだ教材のコマンドを含める（存在時）',useCommand),node('h4','取り込む個人注釈'),noteSources,group('出力形式',kind),btn('生成前プレビューを表示',()=>{
+ try{const n=makeNote();output=kind.value==='json'?JSON.stringify(n,null,2)+'\n':textNote(n,kind.value==='md');preview.value=output;set('プレビューを作成しました。まだ出力していません。');}
+ catch(e){set('プレビューを作成できません。',e.message)}
+}),preview,btn('表示中のプレビューを書き出す',()=>{if(!output){set('先に生成前プレビューを表示してください。');return;}download(output,'omarchy-learning-note.'+kind.value,kind.value==='json'?'application/json':'text/plain');set('ダウンロードを要求しました。端末側で確認してください。');}));
+form();mount.append(studio);reload(true);
+})();
+</script>
+</body></html>
