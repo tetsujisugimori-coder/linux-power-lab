@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const {createLab}=require('./sim.js');let n=0;
+function check(name,f){f();console.log('PASS '+name);n++;}
+const lab=createLab();
+const ok=(c)=>{const r=lab.run(c);assert.equal(r.status,0,c);return r;};
+check('pwd',()=>assert.equal(ok('pwd').stdout,'/home/student'));
+check('ls',()=>assert.equal(ok('ls notes').stdout,'errors.log\nreadme.txt'));
+check('cd',()=>{assert.equal(ok('cd notes').cwd,'/home/student/notes');ok('cd');});
+check('cat',()=>assert.match(ok('cat notes/readme.txt').stdout,/Linux sandbox/));
+check('head',()=>assert.match(ok('head notes/readme.txt').stdout,/Linux sandbox/));
+check('tail',()=>assert.match(ok('tail notes/readme.txt').stdout,/computer/));
+check('grep',()=>assert.equal(ok('grep "error: sample" notes/errors.log').stdout,'error: sample'));
+check('grep miss exit 1',()=>assert.equal(lab.run('grep absent notes/errors.log').status,1));
+check('echo',()=>assert.equal(ok('echo "hello there"').stdout,'hello there'));
+check('find',()=>assert.match(ok('find /home').stdout,/notes\/errors.log/));
+check('wc',()=>assert.match(ok('wc notes/errors.log').stdout,/^2 4 25 /));
+check('mkdir/touch',()=>{assert.deepEqual(ok('mkdir learning').changed,['追加 /home/student/learning']);ok('touch learning/a');});
+check('cp',()=>assert.deepEqual(ok('cp notes/readme.txt learning/b').changed,['追加 /home/student/learning/b']));
+check('mv',()=>assert.equal(ok('mv learning/b learning/c').changed.length,2));
+check('rm',()=>assert.equal(ok('rm learning/c').changed.length,1));
+check('shell expansion rejected',()=>assert.equal(lab.run('echo $(pwd)').status,2));
+check('redirection rejected',()=>assert.equal(lab.run('echo hello > x').status,2));
+check('outside mutation rejected',()=>assert.equal(lab.run('touch ../x').status,2));
+check('unknown command rejected',()=>assert.equal(lab.run('curl host').status,2));
+check('overwrite rejected, no damage',()=>{const a=lab.view();assert.equal(lab.run('cp notes/readme.txt notes/errors.log').status,2);assert.deepEqual(lab.view(),a);});
+check('reset resets state',()=>{lab.reset();assert.equal(lab.cwd(),'/home/student');assert.equal(Object.keys(lab.view()).length,6);});
+console.log(n+'/'+n);
