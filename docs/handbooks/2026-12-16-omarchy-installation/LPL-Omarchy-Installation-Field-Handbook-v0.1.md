@@ -1,0 +1,432 @@
+# Omarchy導入 実践手引き
+Linux Power Lab / 第1版（暫定） / 2026年12月16日
+
+**ダウンロード、真正性確認、起動メディア作成、障害切り分けを、次回も自分で再現するための教本。** 実機の記録と一般化した手順を分けた。Omarchyの起動および内蔵SSDへのインストールは未達。別のバージョンに適用するときは、ファイル名・署名鍵・期待値・公式手順を更新する。
+
+## 01　全体像とシェルの選択
+
+| 工程 | 判断の基準 | 次へ進む条件 |
+|---|---|---|
+| 取得 | 公式URL、CPU、リリース番号 | ISOと検証情報を取得 |
+| 検証 | SHA-256、GPG署名、公開鍵の指紋 | 必要な検証条件を満たす |
+| 書込み | USBの型番・容量・接続方式 | 他ディスクと区別でき、消去を承認 |
+| 起動 | UEFI → GRUB → Linux → 画面 | ライブ環境で確認 |
+| 導入 | 内蔵SSD・バックアップの確認 | 対象・方式の明示確認後のみ |
+| 保全 | ISO、検証ログ、実機記録 | 原本と加工版を区別、独立保存 |
+
+**停止条件：** ハッシュ不一致、BAD signature、鍵指紋未確認、ディスク識別不能、インストール対象不明のいずれかなら、その先の破壊的操作をしない。
+
+### 3種類のシェル
+
+| シェル | 画面の目印 | 主なコマンド |
+|---|---|---|
+| PowerShell（Windows） | PS C:\Users\…> | Get-FileHash、Get-Disk、Mount-DiskImage |
+| Git Bash（Windows） | MINGW64 ~/Downloads、$ | cd、ls、sha256sum、curl、gpg |
+| Linux端末（Ubuntu等） | ubuntu@ubuntu:~$ | cat、lsblk、lspci、ubuntu-drivers |
+
+各コード枠に記載されたシェルで実行する。画面のプロンプト（$、PS …>）自体は入力しない。一行ずつ実行し、結果を確認する。Git Bashの ~/Downloads は通常、WindowsのユーザーのDownloadsフォルダーに対応する。
+
+**Git Bashの基本操作**
+
+~~~bash
+pwd
+ls -lh
+cd ~/Downloads
+ls omarchy*
+~~~
+
+pwdは現在地、lsは一覧、cdは移動。PowerShellでは Get-Location、Get-ChildItem、Set-Location。ファイル名やフォルダー名を誤ったら、その先には進まない。
+
+## 02　公式サイトからダウンロード
+
+1. [Omarchy公式サイト](https://omarchy.org/) の Install を開く。
+2. PCのCPUに合った項目を選ぶ。Ryzen 7 7700は **x86 PC / x86_64**。NVIDIA GPUを搭載しても、AMD/Intelの一般PCにはARM版を選ばない。
+3. ISO、SHA-256の値、Signature（.sig）を同じリリースから取得する。[公式リリース](https://github.com/omacom/omarchy/releases)でもファイル名とSHA-256を確認。
+4. ISOと署名を同じ専用フォルダーに置き、元ISOを変更しない。
+
+### 今回の実例：Omarchy 4.6.1
+
+| 項目 | 固定値 |
+|---|---|
+| ISO | omarchy-4.6.1-x86.iso |
+| 容量（Windows観測） | 6,427,947,008 bytes |
+| SHA-256 | 9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594 |
+| 署名 | omarchy-4.6.1-x86.iso.sig |
+
+[ISOの直接リンク](https://iso.omarchy.org/omarchy-4.6.1-x86.iso) / [署名の直接リンク](https://iso.omarchy.org/omarchy-4.6.1-x86.iso.sig)（今回の版）
+
+通常はブラウザで取得すればよい。Git Bashで取得する場合の例。新しい空の作業フォルダーを作り、既存原本を上書きしない。
+
+**Git Bash（説明用の取得例）**
+
+~~~bash
+mkdir ~/Downloads/Omarchy-4.6.1-verification
+cd ~/Downloads/Omarchy-4.6.1-verification
+curl -fLO https://iso.omarchy.org/omarchy-4.6.1-x86.iso
+curl -fLO https://iso.omarchy.org/omarchy-4.6.1-x86.iso.sig
+ls -lh
+~~~
+
+mkdir、cd、curlのどれかが失敗したら、次を実行しない。以後はISOと署名を置いたフォルダーに移動して確認する。この日の実例はDownloads直下で作業した。
+
+## 03　SHA-256でファイルを照合
+
+ハッシュ値はファイルの内容から計算した固定長の指紋。1文字でも内容が変われば通常は別の値になる。**正しい配布元から取得した期待値**と一致するか比較する。ハッシュ一致だけで配布元の本人性や安全性を保証するわけではない。
+
+### PowerShell（Windows標準）
+
+~~~powershell
+Set-Location "$HOME\Downloads"
+Get-ChildItem omarchy*
+Get-FileHash -Algorithm SHA256 -LiteralPath ".\omarchy-4.6.1-x86.iso"
+~~~
+
+期待値と機械的に比較する例（4.6.1専用）。
+
+~~~powershell
+$expected = '9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594'
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath ".\omarchy-4.6.1-x86.iso").Hash
+$actual -eq $expected
+~~~
+
+正常なら True。Falseまたはエラーなら停止。PowerShellの表示は大文字でも同じ16進数値である。別の版では期待値を公式の値に更新する。
+
+### Git Bash / Linux
+
+~~~bash
+cd ~/Downloads
+ls -lh omarchy*
+sha256sum omarchy-4.6.1-x86.iso
+~~~
+
+今回の期待値との機械的照合例。
+
+~~~bash
+printf '%s  %s\n' \
+  '9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594' \
+  'omarchy-4.6.1-x86.iso' | sha256sum -c -
+~~~
+
+正常時の表示例：omarchy-4.6.1-x86.iso: OK。
+
+### 小さな練習：1文字の差を確かめる（Git Bash / Linux）
+
+次は新しい一時フォルダーの2つのテキストファイルだけを作る。OSやUSBには触れない。
+
+~~~bash
+work=$(mktemp -d)
+printf 'Linux Power Lab\n' > "$work/one.txt"
+printf 'Linux Power Lab!\n' > "$work/two.txt"
+sha256sum "$work/one.txt" "$work/two.txt"
+~~~
+
+感嘆符1つの違いでSHA-256が変化することを確認。練習後は自分で一時フォルダーを確認し、不要なら削除する。
+
+## 04　GPG署名で配布元を確かめる
+
+開発者が秘密鍵で作成した署名を、利用者が公開鍵で検証する。公開鍵は誰でも取得できる。**公式の開発者の鍵かどうかは、独立に確認した公式指紋（fingerprint）と照合して判断する。** 鍵の名前やメールアドレスだけを根拠にしない。
+
+### GnuPGを使えるか確認（Git Bash）
+
+~~~bash
+gpg --version
+~~~
+
+PowerShellでgpgが見つからなくても、Git Bashでは使える場合がある。今回はGit for WindowsのGit BashにGnuPG 2.4.9が存在した。無い場合は[Git for Windows公式](https://gitforwindows.org/)または[GnuPG公式](https://gnupg.org/download/)から適切な方法で準備する。既存鍵の設定を削除しない。
+
+### 鍵取得と指紋の照合（Git Bash）
+
+今回、[Omarchy公式Securityマニュアル](https://omarchy.org/manual/security/)に掲載された主鍵指紋。
+
+~~~text
+40DF B630 FF42 BCFF B047 046C F013 4EE6 80CA C571
+~~~
+
+~~~bash
+gpg --keyserver hkps://keys.openpgp.org --recv-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571
+gpg --fingerprint 40DFB630FF42BCFFB047046CF0134EE680CAC571
+~~~
+
+出力の40桁すべてを公式マニュアルの指紋と見比べる。今回の表示名は Omarchy <pkgs@omarchy.org>。表示名だけでは正当性を判断できない。将来の鍵更新・失効に注意する。
+
+### ISOを署名検証（Git Bash）
+
+ISOと署名を置いたフォルダーで実行する。
+
+~~~bash
+ls -lh omarchy*
+gpg --verify omarchy-4.6.1-x86.iso.sig omarchy-4.6.1-x86.iso
+echo $?
+~~~
+
+実際の観測（抜粋）：
+
+~~~text
+gpg: Good signature from "Omarchy <pkgs@omarchy.org>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+Primary key fingerprint: 40DF B630 FF42 BCFF B047 046C F013 4EE6 80CA C571
+~~~
+
+| 結果 | 読み方・対応 |
+|---|---|
+| Good signature | 対応する鍵で暗号学的検証に成功。公式主鍵指紋の一致も別途確認 |
+| [unknown] / not certified | ローカルの信頼モデルで本人確認済みとされていない。公式指紋を照合する。安易な信頼設定変更は不要 |
+| BAD signature / No public key | 停止。対象ファイル・署名・公式鍵を再確認 |
+| 失効・期限・不明な鍵等の警告 | 停止して公式の鍵情報を確認 |
+| 終了コード0 | コマンド成功の目安。指紋・表示・警告内容も確認 |
+
+今回はGood signatureと公式指紋の一致を観測した。終了コードはその場で記録していなかったため、実測済みとはしない。ISOと署名はセットで保持する。
+
+## 05　別方式：Ubuntuの署名付きハッシュリスト
+
+OmarchyではISOそのものを直接検証した。一方、今回のUbuntuの手順では **SHA256SUMSファイルの署名を先に確認し、認証されたハッシュリストでISOを照合**した。
+
+[Ubuntu Desktop公式](https://ubuntu.com/download/desktop)から対象ISOを入手。[公式の検証手順](https://ubuntu.com/tutorials/how-to-verify-ubuntu)に従う。以下は26.04.1 amd64用。ISO・ハッシュリスト・その署名を同じ専用フォルダーに置く。既存のリストを上書きしない。
+
+### 取得・公開鍵の取得（Git Bash）
+
+~~~bash
+curl -fLO https://releases.ubuntu.com/26.04.1/SHA256SUMS
+curl -fLO https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 843938DF228D22F7B3742BC0D94AA3F0EFE21092
+gpg --fingerprint 843938DF228D22F7B3742BC0D94AA3F0EFE21092
+~~~
+
+今回の公式主鍵指紋：8439 38DF 228D 22F7 B374 2BC0 D94A A3F0 EFE2 1092。
+
+### リストの署名→ISOの照合（Git Bash）
+
+~~~bash
+gpg --verify SHA256SUMS.gpg SHA256SUMS
+echo $?
+~~~
+
+Good signatureと公式主鍵指紋、警告内容を確認してから次へ進む。
+
+~~~bash
+sha256sum -c --ignore-missing SHA256SUMS
+~~~
+
+今回の出力：ubuntu-26.04.1-desktop-amd64.iso: OK。
+
+--ignore-missingは持っていない別のISOを無視するだけ。目的のISOの名前とOKが表示されたことを確認する。全ファイルの照合を意味しない。
+
+今回のISO SHA-256：601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f。[公式SHA256SUMS](https://releases.ubuntu.com/26.04.1/SHA256SUMS)
+
+## 06　USB書込み前にディスクを識別する
+
+**書き込みツールは選択した媒体のデータを失わせる。** USBの型番・容量・接続方式の3点を照合。必要データは別媒体にバックアップ・復元確認し、消去可能な媒体を選ぶ。内蔵SSDやバックアップSSDを誤選択しない。不要な外部ストレージは外す。
+
+### PowerShell（読み取りだけ）
+
+~~~powershell
+Get-Disk | Format-Table Number,FriendlyName,BusType,Size,OperationalStatus
+~~~
+
+今回のWindows側の例：
+
+| Number | FriendlyName | 接続 | 容量 |
+|---|---|---|---|
+| 0 | WD_BLACK SN850X 1000GB | NVMe | 約1TB・Windows内蔵、触らない |
+| 1 | ADATA SC750 | USB | 約2TB・外付け |
+
+**番号・ドライブ文字は差し直しで変わり得る。** 上の1やD:を決め打ちしない。USB接続前後で比較する。Get-Diskに存在しないなら、接続・端子・差し込みを確認する。
+
+対象を目視で特定した後、パーティションとボリュームを確認する。
+
+~~~powershell
+$n = Read-Host '確認したUSBのDisk Number'
+Get-Disk -Number ([int]$n) | Format-List Number,FriendlyName,BusType,Size
+Get-Partition -DiskNumber ([int]$n) | Get-Volume |
+  Format-Table DriveLetter,FileSystemLabel,FileSystem,Size,SizeRemaining
+~~~
+
+当時のD:の例。現在のドライブ文字を確認してから入力する。
+
+~~~powershell
+Get-ChildItem D:\ -Force
+~~~
+
+隠しフォルダーのみ表示されても、他パーティションや旧データがない証明ではない。消去の承認は別に必要。
+
+### Git BashからWindowsコマンドを呼び出す
+
+~~~bash
+powershell.exe -NoProfile -Command "Get-Disk | Format-Table Number,FriendlyName,BusType,Size,OperationalStatus"
+~~~
+
+## 07　オープンソースの書込みツールを使い分ける
+
+| ツール | 主な用途 | 今回の実績 |
+|---|---|---|
+| [Rufus](https://rufus.ie/ja/) | ISOから起動USBを作成。設定を確認しやすい | OmarchyをDDモードで書込み完了表示、起動未成功 |
+| [Etcher](https://etcher.io/) | ISO選択→媒体選択→書込み | OmarchyとUbuntuの完了表示を確認 |
+| [Ventoy](https://www.ventoy.net/en/doc_start.html) | 専用USBに複数のISOを置き、選んで起動 | 次の試験案、実機未確認 |
+
+### Rufus（Windows・今回4.16.2445）
+
+1. 公式からWindows x64用を取得し、起動する。
+2. デバイスの型番・容量を再確認。ブートの種類から検証済みISOを指定。
+3. 今回はハイブリッドISO検出後、DDイメージモードを選択した。他のOSではそのOSの公式手順に従う。
+4. 対象の消去を明示確認してから開始。緑の完了表示を確認。
+5. 書込み後Windowsがフォーマットを求めても、起動メディアとして使用中はキャンセルする。完了は実機起動の保証ではない。
+
+Alt+F / USB HDD一覧表示は例外的な設定。[Rufus FAQ](https://github.com/pbatard/rufus/wiki/FAQ)では、通常は誤消去防止のためUSB HDDを非表示にしていると説明されている。今後は専用USBメモリを標準とする。
+
+### Etcher（Windows）
+
+Flash from file → 検証済みISO、Select target → 型番・容量確認、Flash! → 対象のデータ消去に同意できる場合のみ実行。Flash Completed / Successful target表示と検証設定を記録する。完了表示だけから独立した読戻し検証を実施したと断定しない。
+
+### Ventoy（次期試験・未実施）
+
+[公式ダウンロード](https://www.ventoy.net/en/download.html)からZIPを取得し、掲載ハッシュを確認して展開。空の専用USBを準備してVentoy2Diskで対象を確認し、消去承認後に初期導入する。その後データ領域にISOをコピーし、起動時に選択。コピー前後のSHA-256照合も行う。元ISOを保持する。Ventoyの実機互換性は未検証。
+
+## 08　UEFIからライブ起動・受入確認
+
+1. UEFIで起動専用USBが表示されるか確認。今回の新PCはASRock B850 TW、F11の起動選択で外付けSSDを認識した。
+2. [Omarchy公式導入手順](https://omarchy.org/manual/getting-started/)によれば、導入メディア起動時はSecure Bootを無効にし、TPM 2.0は有効のままにする。既存OSへの影響・回復キーを事前確認し、元設定を記録。
+3. Omarchyの歓迎画面に到達した場合、現行マニュアルではSpaceで試用環境を起動可能。今回は到達未確認。
+4. 画面・入力・無線・ディスクを確認。インストール開始は別工程。対象の全消去を承認するまでは実行しない。
+5. Secure Boot再有効化は導入後に公式のセットアップ手順を確認して実施する。
+
+### Linux端末：ディスクを識別（今回Ubuntuライブ）
+
+~~~bash
+lsblk -o NAME,SIZE,MODEL,TRAN
+~~~
+
+当時の観測：
+- sda 1.8T ADATA SC750 usb（外付け2TB）
+- nvme0n1 931.5G WD Blue SN5100 1TB nvme（新PC内蔵）
+
+/dev/sdaなどの名前は変わり得るので決め打ち禁止。表示だけで空き・消去可能と断定しない。
+
+### Linux端末：GPUとドライバ情報
+
+~~~bash
+lspci -nnk | grep -A 3 -E 'VGA|3D|Display'
+~~~
+
+RTX 5060（10de:2d05）とAMD内蔵GPU（1002:164e）を観測。Kernel modulesは候補、Kernel driver in useが使用中のドライバ。候補表示でGPU動作成功とは判断できない。
+
+### Ubuntuのみ：推奨ドライバの照会
+
+~~~bash
+ubuntu-drivers devices
+~~~
+
+今回の推奨表示は nvidia-driver-595-open。これは観測時のUbuntuの候補であり、Omarchyにも同じパッケージ名が使えると断定しない。ドライバ導入は公式手順・復旧手段を確認した後の別工程。
+
+## 09　黒画面を比較実験で切り分ける
+
+| 観測 | 次の確認 |
+|---|---|
+| WindowsでUSB自体が見えない | Get-Disk、物理接続、端子 |
+| UEFIで起動候補が見えない | 書込み、起動順序、UEFI設定 |
+| ロゴは出るがGRUBが見えない | ISOのGRUB設定、起動メニュー、画面出力 |
+| GRUBは表示されるが通常起動が停止 | Safe graphics等、条件を1つずつ比較 |
+| ライブ環境に到達 | 起動パラメータ、GPU、ネットワーク、ディスクを記録 |
+
+今日のUbuntu対照試験では、通常起動がスプラッシュ画面で停止したが、Safe graphicsでデスクトップが表示された。
+
+**Ubuntuライブ端末**
+
+~~~bash
+cat /proc/cmdline
+~~~
+
+実際の出力：
+~~~text
+BOOT_IMAGE=/casper/vmlinuz nomodeset --- quiet splash
+~~~
+
+nomodesetはカーネルの通常のモード設定を抑えるオプション（[カーネル文書](https://docs.kernel.org/admin-guide/kernel-parameters.html)）。画面が出た事実と、グラフィックス初期化に問題があるという仮説を分ける。GPU故障や特定のドライバ不具合は未確定。nomodesetは診断用で、通常のGPU性能やHyprlandの動作を保証しない。
+
+## 10　オープンソフトウェアの活用：ソースを読む
+
+オープンソースを利用する利点は、単なる無償利用ではなく、仕様、公開コード、変更履歴、Issue、ライセンスをたどれること。公開されていても安全や無欠陥を保証するわけではない。
+
+### PowerShell：ISOを読み取り専用で調べる
+
+今日Windowsで実施した操作を、安全な後処理込みの形に整理した例。
+
+~~~powershell
+$iso = "$HOME\Downloads\omarchy-4.6.1-x86.iso"
+$v = Mount-DiskImage -ImagePath $iso -Access ReadOnly -PassThru | Get-Volume
+try {
+  if (-not $v.DriveLetter) { throw 'ISOのドライブ文字を確認できません' }
+  Get-Content "$($v.DriveLetter):\boot\grub\grub.cfg"
+} finally {
+  Dismount-DiskImage -ImagePath $iso
+}
+~~~
+
+実物ISOから読んだ重要部分：
+~~~text
+default=archlinux
+timeout=0
+timeout_style=hidden
+~~~
+
+メニューを隠して即時起動する指定。起動項目のlinux行にnomodesetがないことも確認。これだけで黒画面の発生段階は確定できない。元ISOは変更しない。
+
+- [Omarchy公開リポジトリ](https://github.com/omacom/omarchy)でRelease・Issue・Codeを調べる。
+- [Omarchy ISO公開リポジトリ](https://github.com/omacom/omarchy-iso)と、[今回参照した固定コミットのGRUB設定](https://github.com/omacom/omarchy-iso/blob/c8bc21bac3dad0c93c2056b39fdf60d9bd067827/configs/grub/grub.cfg)を実物ISOの内容と見比べた。公開リポジトリの最新mainが実物と同じとは限らない。
+- [Rufusのソース](https://github.com/pbatard/rufus)、[Etcherのソース](https://github.com/balena-io/etcher)、[Ventoyのソース](https://github.com/ventoy/Ventoy)でもREADME、Release、License、Issueを確認できる。
+- [Ventoyの起動設定一時置換機能](https://www.ventoy.net/en/plugin_bootconf_replace.html)で元ISOを維持したままGRUBメニュー可視化・診断起動を比較する案がある。実機で未検証。
+
+公開Issueの対策は、OS版、GPU型番、起動方式、ログを比較し、戻せる変更を1つずつ試す。個体番号や個人情報を公開する前に除去する。
+
+## 11　コマンドの異常時早見表
+
+| 症状 | 考え方と対応 |
+|---|---|
+| PowerShellでgpgが見つからない | Git Bashでgpg --versionを確認 |
+| Git BashでGet-Diskがcommand not found | PowerShellを開くか、powershell.exe経由で実行 |
+| 貼付時に ^[[200~ が混入 | Ctrl+Cで中止し、コマンドを手入力。一行ずつ確認 |
+| sha256sumでNo such file | pwd、ls -lh、ファイル名を確認 |
+| GPGでNo public key | 公式指紋を確認して公開鍵を取得 |
+| USBが見えない | Get-Disk、差し込みを確認。今回は差し込み不足の実例あり |
+| 書込み後にフォーマット要求 | 起動メディア使用中はキャンセル、実機起動を試す |
+
+## 12　次回のためのチェック票（未記入）
+
+- [ ] CPUアーキテクチャ、ISO版と公式URLを確認
+- [ ] ISO・SHA-256期待値・署名ファイルを取得し保持
+- [ ] SHA-256一致
+- [ ] 署名検証成功・公式公開鍵指紋を照合
+- [ ] 消去対象を型番・容量・接続方式で確認
+- [ ] 書込みツール版・モード・検証設定・完了を記録
+- [ ] UEFI元設定・変更項目を記録
+- [ ] ライブ環境で画面・入力・無線・GPU・ディスク確認
+- [ ] OS導入の対象・方式・消去承認・バックアップを別確認
+- [ ] 原本・ログ・写真・SHA-256を独立保全し照合
+
+記録項目：日時（JST）、作業者、PC、リリース、公式URL、ISO名・容量、SHA-256値、鍵の指紋、署名結果・警告・終了コード、ツール版、媒体、書込みモード、UEFI設定、起動結果、次の変更点。個体番号等は本人限定の原本にのみ残し、公開用は別に作る。
+
+### 今回の判定（2026-12-16・18時台）
+
+| 試験 | 実績 |
+|---|---|
+| Omarchy 4.6.1 | SHA-256一致（所有者報告）、Good signature、公式指紋一致 |
+| Ubuntu 26.04.1 | 署名付きリストのGood signature、公式指紋、目的ISOのOK |
+| Rufus / Etcher | 書込み完了表示。Omarchyは黒画面が共通 |
+| Ubuntuライブ | Safe graphicsで起動、GPU識別・無線接続・ディスク識別・nomodeset |
+| Omarchy | 起動未成功、内部ディスクへの導入未実施 |
+| 原本 | 初回UEFI写真ZIPはLibraryと本人限定Google Driveに保全・読み戻し済み。Windows Vaultは後日 |
+| 次工程 | 起動専用USBの準備・Ventoy等での起動診断。未実施 |
+
+### 公式資料・根拠
+
+公式ページは2026年12月16日に確認。実機結果は当日の対話・画面・コマンド出力から記録した。
+
+- Omarchy：[公式](https://omarchy.org/) / [リリース](https://github.com/omacom/omarchy/releases) / [署名鍵](https://omarchy.org/manual/security/) / [導入手順](https://omarchy.org/manual/getting-started/)
+- Ubuntu：[検証チュートリアル](https://ubuntu.com/tutorials/how-to-verify-ubuntu) / [セキュリティ文書](https://documentation.ubuntu.com/security/software-integrity/image-verification/) / [今回のSHA256SUMS](https://releases.ubuntu.com/26.04.1/SHA256SUMS)
+- Windows：[Get-FileHash](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1) / [Git for Windows](https://gitforwindows.org/)
+- 書込み：[Rufus公式FAQ](https://github.com/pbatard/rufus/wiki/FAQ) / [Etcher](https://etcher.io/) / [Ventoy](https://www.ventoy.net/en/doc_start.html)
+- Linux：[カーネル起動パラメータ](https://docs.kernel.org/admin-guide/kernel-parameters.html)
+- Linux Power Lab：[初回UEFIの記録（Draft PR #4）](https://github.com/tetsujisugimori-coder/linux-power-lab/pull/4)
+
+**理解チェック：** SHA-256が一致していても、公開鍵の指紋が公式資料と異なったら、USBに書き込んでよいだろうか？ 期待値の取得元と署名の役割を意識して考える。
+
+編集環境：Work Cloud。実機観測は所有者のWindows・新Linux実機。新たに整理したコマンド例の全てを実機で再実行したわけではない。GitHubへの新規公開・正式認定は未実施。
