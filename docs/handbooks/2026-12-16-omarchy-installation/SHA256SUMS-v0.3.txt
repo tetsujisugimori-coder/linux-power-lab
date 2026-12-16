@@ -1,0 +1,3 @@
+b41c04a566f6f73e3312d0fc61da1b36ebe37ad774c4a95672f597ee37c744db  LPL-Omarchy-Installation-Field-Handbook-v0.3.md
+b9c1ea91f8f00da2cd4ce65686dbc7acf539c0b5496fcb0f89bf109c73397ad1  LPL-Omarchy-Installation-Field-Handbook-v0.3.html
+2be75584ba8527cf70a778ced9e2c0b1e40a520418d0202bd75fde7054efa539  LPL-INSTALL-20261216-03-Public-Record.md
