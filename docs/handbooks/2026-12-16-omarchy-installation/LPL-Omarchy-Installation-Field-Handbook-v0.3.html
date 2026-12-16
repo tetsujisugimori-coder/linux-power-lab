@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Omarchy導入 実践手引き v0.3</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{--ink:#20312d;--muted:#53675e;--cream:#f6f5ed;--green:#325d4b;--line:#d6ddd2;--ochre:#806e35}*{box-sizing:border-box}html{scroll-behavior:smooth;background:#e0e6df}body{background:var(--cream);color:var(--ink);font-family:"Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif;font-size:16px;line-height:1.75;margin:0 auto;max-width:940px;padding:36px 48px 64px}header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:25px}h1{font-size:34px;line-height:1.25;margin:0 0 15px;font-weight:750;letter-spacing:-.5px}h2{font-size:25px;line-height:1.4;padding-bottom:8px;border-bottom:2px solid var(--green);margin:38px 0 12px}h3{font-size:19px;line-height:1.45;color:var(--green);margin:24px 0 6px}p{margin:6px 0 12px}a{color:#2e6955;text-underline-offset:3px;overflow-wrap:anywhere}nav#TOC{background:#e7ece4;border:1px solid var(--line);padding:18px 18px 12px;border-radius:5px;margin:24px 0}nav#TOC a{text-decoration:none;font-weight:650}nav#TOC ul{margin:4px 0;padding-left:23px;list-style:decimal}nav#TOC li{margin:4px 0}nav#TOC>ul>li>ul{display:none}pre{font-family:"Cascadia Mono","Noto Sans Mono",Consolas,monospace;font-size:13px;line-height:1.6;background:#23312d;color:#e4f0e5;padding:14px 17px;border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:10px 0 18px}code{font-family:inherit}table{border-collapse:collapse;width:100%;margin:13px 0 20px;font-size:14px;line-height:1.55;table-layout:auto}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px;overflow-wrap:anywhere}th{background:#e2e9de;color:#36564a}tbody tr:nth-child(even){background:#f0f2e9}li{margin:4px 0}strong{font-weight:700;color:#254f3d}pre strong{color:inherit}ul.task-list{padding-left:20px;list-style:none}ul.task-list li input{margin-right:10px}blockquote{margin:12px 0;padding:10px 18px;border-left:4px solid var(--ochre);background:#ece8d8}@media(max-width:620px){body{padding:23px 19px 35px;font-size:15px}h1{font-size:29px}h2{font-size:23px}h3{font-size:18px}table{font-size:12px}td,th{padding:8px 5px}pre{font-size:12px;padding:13px 11px}}@media print{body{max-width:none;background:white;padding:0}html{background:white}h2,h3{break-after:avoid}pre,table{break-inside:avoid}nav#TOC{break-after:page}}
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#omarchy導入-実践手引き"
+id="toc-omarchy導入-実践手引き">Omarchy導入 実践手引き</a>
+<ul>
+<li><a href="#全体像とシェルの選択"
+id="toc-全体像とシェルの選択">01　全体像とシェルの選択</a></li>
+<li><a href="#公式サイトからダウンロード"
+id="toc-公式サイトからダウンロード">02　公式サイトからダウンロード</a></li>
+<li><a href="#sha-256でファイルを照合"
+id="toc-sha-256でファイルを照合">03　SHA-256でファイルを照合</a></li>
+<li><a href="#gpg署名で配布元を確かめる"
+id="toc-gpg署名で配布元を確かめる">04　GPG署名で配布元を確かめる</a></li>
+<li><a href="#別方式ubuntuの署名付きハッシュリスト"
+id="toc-別方式ubuntuの署名付きハッシュリスト">05　別方式：Ubuntuの署名付きハッシュリスト</a></li>
+<li><a href="#usb書込み前にディスクを識別する"
+id="toc-usb書込み前にディスクを識別する">06　USB書込み前にディスクを識別する</a></li>
+<li><a href="#オープンソースの書込みツールを使い分ける"
+id="toc-オープンソースの書込みツールを使い分ける">07　オープンソースの書込みツールを使い分ける</a></li>
+<li><a href="#uefiからライブ起動受入確認"
+id="toc-uefiからライブ起動受入確認">08　UEFIからライブ起動・受入確認</a></li>
+<li><a href="#黒画面を比較実験で切り分ける"
+id="toc-黒画面を比較実験で切り分ける">09　黒画面を比較実験で切り分ける</a></li>
+<li><a href="#オープンソフトウェアの活用ソースを読む"
+id="toc-オープンソフトウェアの活用ソースを読む">10　オープンソフトウェアの活用：ソースを読む</a></li>
+<li><a href="#コマンドの異常時早見表"
+id="toc-コマンドの異常時早見表">11　コマンドの異常時早見表</a></li>
+<li><a href="#次回のためのチェック票未記入"
+id="toc-次回のためのチェック票未記入">12　次回のためのチェック票（未記入）</a></li>
+<li><a href="#ventoyでgrubを可視化する今回の実機成功手順"
+id="toc-ventoyでgrubを可視化する今回の実機成功手順">13　VentoyでGRUBを可視化する（今回の実機成功手順）</a></li>
+<li><a href="#ライブ環境受入試験と次の研究v0.2時点の記録"
+id="toc-ライブ環境受入試験と次の研究v0.2時点の記録">14　ライブ環境受入試験と次の研究（v0.2時点の記録）</a></li>
+<li><a href="#ライブ環境で受入試験を行うv0.3追試"
+id="toc-ライブ環境で受入試験を行うv0.3追試">15　ライブ環境で受入試験を行う（v0.3追試）</a></li>
+<li><a href="#内蔵ssdへの導入と初回起動"
+id="toc-内蔵ssdへの導入と初回起動">16　内蔵SSDへの導入と初回起動</a></li>
+<li><a href="#永続設定再起動後のネットワーク受入"
+id="toc-永続設定再起動後のネットワーク受入">17　永続設定・再起動後のネットワーク受入</a></li>
+<li><a href="#githubへの移行と次の受入ゲート"
+id="toc-githubへの移行と次の受入ゲート">18　GitHubへの移行と次の受入ゲート</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="omarchy導入-実践手引き">Omarchy導入 実践手引き</h1>
+<p>Linux Power Lab / v0.3（第3版・暫定） / 2026年12月16日</p>
+<p><strong>ダウンロード、真正性確認、起動メディア作成、障害切り分けを、次回も自分で再現するための教本。</strong>
+実機の記録と一般化した手順を分けた。Omarchyライブ起動は診断条件付きで成功し、内蔵SSDへの導入・通常起動も限定成功。v0.1・v0.2時点の観測とv0.3の追試を区別する。別のバージョンに適用するときは、ファイル名・署名鍵・期待値・公式手順を更新する。</p>
+<h2 id="全体像とシェルの選択">01　全体像とシェルの選択</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>工程</th>
+<th>判断の基準</th>
+<th>次へ進む条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>取得</td>
+<td>公式URL、CPU、リリース番号</td>
+<td>ISOと検証情報を取得</td>
+</tr>
+<tr class="even">
+<td>検証</td>
+<td>SHA-256、GPG署名、公開鍵の指紋</td>
+<td>必要な検証条件を満たす</td>
+</tr>
+<tr class="odd">
+<td>書込み</td>
+<td>USBの型番・容量・接続方式</td>
+<td>他ディスクと区別でき、消去を承認</td>
+</tr>
+<tr class="even">
+<td>起動</td>
+<td>UEFI → GRUB → Linux → 画面</td>
+<td>ライブ環境で確認</td>
+</tr>
+<tr class="odd">
+<td>導入</td>
+<td>内蔵SSD・バックアップの確認</td>
+<td>対象・方式の明示確認後のみ</td>
+</tr>
+<tr class="even">
+<td>保全</td>
+<td>ISO、検証ログ、実機記録</td>
+<td>原本と加工版を区別、独立保存</td>
+</tr>
+</tbody>
+</table>
+<p><strong>停止条件：</strong> ハッシュ不一致、BAD
+signature、鍵指紋未確認、ディスク識別不能、インストール対象不明のいずれかなら、その先の破壊的操作をしない。</p>
+<h3 id="種類のシェル">3種類のシェル</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>シェル</th>
+<th>画面の目印</th>
+<th>主なコマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PowerShell（Windows）</td>
+<td>PS C:…&gt;</td>
+<td>Get-FileHash、Get-Disk、Mount-DiskImage</td>
+</tr>
+<tr class="even">
+<td>Git Bash（Windows）</td>
+<td>MINGW64 ~/Downloads、$</td>
+<td>cd、ls、sha256sum、curl、gpg</td>
+</tr>
+<tr class="odd">
+<td>Linux端末（Ubuntu等）</td>
+<td>ubuntu@ubuntu:~$</td>
+<td>cat、lsblk、lspci、ubuntu-drivers</td>
+</tr>
+</tbody>
+</table>
+<p>各コード枠に記載されたシェルで実行する。画面のプロンプト（$、PS
+…&gt;）自体は入力しない。一行ずつ実行し、結果を確認する。Git Bashの
+~/Downloads
+は通常、WindowsのユーザーのDownloadsフォルダーに対応する。</p>
+<p><strong>Git Bashの基本操作</strong></p>
+<pre class="bash"><code>pwd
+ls -lh
+cd ~/Downloads
+ls omarchy*</code></pre>
+<p>pwdは現在地、lsは一覧、cdは移動。PowerShellでは
+Get-Location、Get-ChildItem、Set-Location。ファイル名やフォルダー名を誤ったら、その先には進まない。</p>
+<h2 id="公式サイトからダウンロード">02　公式サイトからダウンロード</h2>
+<ol type="1">
+<li><a href="https://omarchy.org/">Omarchy公式サイト</a> の Install
+を開く。</li>
+<li>PCのCPUに合った項目を選ぶ。Ryzen 7 7700は <strong>x86 PC /
+x86_64</strong>。NVIDIA
+GPUを搭載しても、AMD/Intelの一般PCにはARM版を選ばない。</li>
+<li>ISO、SHA-256の値、Signature（.sig）を同じリリースから取得する。<a
+href="https://github.com/omacom/omarchy/releases">公式リリース</a>でもファイル名とSHA-256を確認。</li>
+<li>ISOと署名を同じ専用フォルダーに置き、元ISOを変更しない。</li>
+</ol>
+<h3 id="今回の実例omarchy-4.6.1">今回の実例：Omarchy 4.6.1</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>固定値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ISO</td>
+<td>omarchy-4.6.1-x86.iso</td>
+</tr>
+<tr class="even">
+<td>容量（Windows観測）</td>
+<td>6,427,947,008 bytes</td>
+</tr>
+<tr class="odd">
+<td>SHA-256</td>
+<td>9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594</td>
+</tr>
+<tr class="even">
+<td>署名</td>
+<td>omarchy-4.6.1-x86.iso.sig</td>
+</tr>
+</tbody>
+</table>
+<p><a
+href="https://iso.omarchy.org/omarchy-4.6.1-x86.iso">ISOの直接リンク</a>
+/ <a
+href="https://iso.omarchy.org/omarchy-4.6.1-x86.iso.sig">署名の直接リンク</a>（今回の版）</p>
+<p>通常はブラウザで取得すればよい。Git
+Bashで取得する場合の例。新しい空の作業フォルダーを作り、既存原本を上書きしない。</p>
+<p><strong>Git Bash（説明用の取得例）</strong></p>
+<pre class="bash"><code>mkdir ~/Downloads/Omarchy-4.6.1-verification
+cd ~/Downloads/Omarchy-4.6.1-verification
+curl -fLO https://iso.omarchy.org/omarchy-4.6.1-x86.iso
+curl -fLO https://iso.omarchy.org/omarchy-4.6.1-x86.iso.sig
+ls -lh</code></pre>
+<p>mkdir、cd、curlのどれかが失敗したら、次を実行しない。以後はISOと署名を置いたフォルダーに移動して確認する。この日の実例はDownloads直下で作業した。</p>
+<h2 id="sha-256でファイルを照合">03　SHA-256でファイルを照合</h2>
+<p>ハッシュ値はファイルの内容から計算した固定長の指紋。1文字でも内容が変われば通常は別の値になる。<strong>正しい配布元から取得した期待値</strong>と一致するか比較する。ハッシュ一致だけで配布元の本人性や安全性を保証するわけではない。</p>
+<h3 id="powershellwindows標準">PowerShell（Windows標準）</h3>
+<pre class="powershell"><code>Set-Location &quot;$HOME\Downloads&quot;
+Get-ChildItem omarchy*
+Get-FileHash -Algorithm SHA256 -LiteralPath &quot;.\omarchy-4.6.1-x86.iso&quot;</code></pre>
+<p>期待値と機械的に比較する例（4.6.1専用）。</p>
+<pre class="powershell"><code>$expected = &#39;9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594&#39;
+$actual = (Get-FileHash -Algorithm SHA256 -LiteralPath &quot;.\omarchy-4.6.1-x86.iso&quot;).Hash
+$actual -eq $expected</code></pre>
+<p>正常なら
+True。Falseまたはエラーなら停止。PowerShellの表示は大文字でも同じ16進数値である。別の版では期待値を公式の値に更新する。</p>
+<h3 id="git-bash-linux">Git Bash / Linux</h3>
+<pre class="bash"><code>cd ~/Downloads
+ls -lh omarchy*
+sha256sum omarchy-4.6.1-x86.iso</code></pre>
+<p>今回の期待値との機械的照合例。</p>
+<pre class="bash"><code>printf &#39;%s  %s\n&#39; \
+  &#39;9421056d1963885737e2748ccd8e4c64776a04c335588c8dd70c97b621d4a594&#39; \
+  &#39;omarchy-4.6.1-x86.iso&#39; | sha256sum -c -</code></pre>
+<p>正常時の表示例：omarchy-4.6.1-x86.iso: OK。</p>
+<h3
+id="小さな練習1文字の差を確かめるgit-bash-linux">小さな練習：1文字の差を確かめる（Git
+Bash / Linux）</h3>
+<p>次は新しい一時フォルダーの2つのテキストファイルだけを作る。OSやUSBには触れない。</p>
+<pre class="bash"><code>work=$(mktemp -d)
+printf &#39;Linux Power Lab\n&#39; &gt; &quot;$work/one.txt&quot;
+printf &#39;Linux Power Lab!\n&#39; &gt; &quot;$work/two.txt&quot;
+sha256sum &quot;$work/one.txt&quot; &quot;$work/two.txt&quot;</code></pre>
+<p>感嘆符1つの違いでSHA-256が変化することを確認。練習後は自分で一時フォルダーを確認し、不要なら削除する。</p>
+<h2 id="gpg署名で配布元を確かめる">04　GPG署名で配布元を確かめる</h2>
+<p>開発者が秘密鍵で作成した署名を、利用者が公開鍵で検証する。公開鍵は誰でも取得できる。<strong>公式の開発者の鍵かどうかは、独立に確認した公式指紋（fingerprint）と照合して判断する。</strong>
+鍵の名前やメールアドレスだけを根拠にしない。</p>
+<h3 id="gnupgを使えるか確認git-bash">GnuPGを使えるか確認（Git
+Bash）</h3>
+<pre class="bash"><code>gpg --version</code></pre>
+<p>PowerShellでgpgが見つからなくても、Git
+Bashでは使える場合がある。今回はGit for WindowsのGit BashにGnuPG
+2.4.9が存在した。無い場合は<a href="https://gitforwindows.org/">Git for
+Windows公式</a>または<a
+href="https://gnupg.org/download/">GnuPG公式</a>から適切な方法で準備する。既存鍵の設定を削除しない。</p>
+<h3 id="鍵取得と指紋の照合git-bash">鍵取得と指紋の照合（Git Bash）</h3>
+<p>今回、<a
+href="https://omarchy.org/manual/security/">Omarchy公式Securityマニュアル</a>に掲載された主鍵指紋。</p>
+<pre class="text"><code>40DF B630 FF42 BCFF B047 046C F013 4EE6 80CA C571</code></pre>
+<pre class="bash"><code>gpg --keyserver hkps://keys.openpgp.org --recv-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571
+gpg --fingerprint 40DFB630FF42BCFFB047046CF0134EE680CAC571</code></pre>
+<p>出力の40桁すべてを公式マニュアルの指紋と見比べる。今回の表示名は
+Omarchy <a href="mailto:pkgs@omarchy.org"
+class="email">pkgs@omarchy.org</a>。表示名だけでは正当性を判断できない。将来の鍵更新・失効に注意する。</p>
+<h3 id="isoを署名検証git-bash">ISOを署名検証（Git Bash）</h3>
+<p>ISOと署名を置いたフォルダーで実行する。</p>
+<pre class="bash"><code>ls -lh omarchy*
+gpg --verify omarchy-4.6.1-x86.iso.sig omarchy-4.6.1-x86.iso
+echo $?</code></pre>
+<p>実際の観測（抜粋）：</p>
+<pre class="text"><code>gpg: Good signature from &quot;Omarchy &lt;pkgs@omarchy.org&gt;&quot; [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+Primary key fingerprint: 40DF B630 FF42 BCFF B047 046C F013 4EE6 80CA C571</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>結果</th>
+<th>読み方・対応</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Good signature</td>
+<td>対応する鍵で暗号学的検証に成功。公式主鍵指紋の一致も別途確認</td>
+</tr>
+<tr class="even">
+<td>[unknown] / not certified</td>
+<td>ローカルの信頼モデルで本人確認済みとされていない。公式指紋を照合する。安易な信頼設定変更は不要</td>
+</tr>
+<tr class="odd">
+<td>BAD signature / No public key</td>
+<td>停止。対象ファイル・署名・公式鍵を再確認</td>
+</tr>
+<tr class="even">
+<td>失効・期限・不明な鍵等の警告</td>
+<td>停止して公式の鍵情報を確認</td>
+</tr>
+<tr class="odd">
+<td>終了コード0</td>
+<td>コマンド成功の目安。指紋・表示・警告内容も確認</td>
+</tr>
+</tbody>
+</table>
+<p>今回はGood
+signatureと公式指紋の一致を観測した。終了コードはその場で記録していなかったため、実測済みとはしない。ISOと署名はセットで保持する。</p>
+<h2
+id="別方式ubuntuの署名付きハッシュリスト">05　別方式：Ubuntuの署名付きハッシュリスト</h2>
+<p>OmarchyではISOそのものを直接検証した。一方、今回のUbuntuの手順では
+<strong>SHA256SUMSファイルの署名を先に確認し、認証されたハッシュリストでISOを照合</strong>した。</p>
+<p><a href="https://ubuntu.com/download/desktop">Ubuntu
+Desktop公式</a>から対象ISOを入手。<a
+href="https://ubuntu.com/tutorials/how-to-verify-ubuntu">公式の検証手順</a>に従う。以下は26.04.1
+amd64用。ISO・ハッシュリスト・その署名を同じ専用フォルダーに置く。既存のリストを上書きしない。</p>
+<h3 id="取得公開鍵の取得git-bash">取得・公開鍵の取得（Git Bash）</h3>
+<pre class="bash"><code>curl -fLO https://releases.ubuntu.com/26.04.1/SHA256SUMS
+curl -fLO https://releases.ubuntu.com/26.04.1/SHA256SUMS.gpg
+gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys 843938DF228D22F7B3742BC0D94AA3F0EFE21092
+gpg --fingerprint 843938DF228D22F7B3742BC0D94AA3F0EFE21092</code></pre>
+<p>今回の公式主鍵指紋：8439 38DF 228D 22F7 B374 2BC0 D94A A3F0 EFE2
+1092。</p>
+<h3 id="リストの署名isoの照合git-bash">リストの署名→ISOの照合（Git
+Bash）</h3>
+<pre class="bash"><code>gpg --verify SHA256SUMS.gpg SHA256SUMS
+echo $?</code></pre>
+<p>Good signatureと公式主鍵指紋、警告内容を確認してから次へ進む。</p>
+<pre class="bash"><code>sha256sum -c --ignore-missing SHA256SUMS</code></pre>
+<p>今回の出力：ubuntu-26.04.1-desktop-amd64.iso: OK。</p>
+<p>–ignore-missingは持っていない別のISOを無視するだけ。目的のISOの名前とOKが表示されたことを確認する。全ファイルの照合を意味しない。</p>
+<p>今回のISO
+SHA-256：601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f。<a
+href="https://releases.ubuntu.com/26.04.1/SHA256SUMS">公式SHA256SUMS</a></p>
+<h2
+id="usb書込み前にディスクを識別する">06　USB書込み前にディスクを識別する</h2>
+<p><strong>書き込みツールは選択した媒体のデータを失わせる。</strong>
+USBの型番・容量・接続方式の3点を照合。必要データは別媒体にバックアップ・復元確認し、消去可能な媒体を選ぶ。内蔵SSDやバックアップSSDを誤選択しない。不要な外部ストレージは外す。</p>
+<h3 id="powershell読み取りだけ">PowerShell（読み取りだけ）</h3>
+<pre class="powershell"><code>Get-Disk | Format-Table Number,FriendlyName,BusType,Size,OperationalStatus</code></pre>
+<p>今回のWindows側の例：</p>
+<table>
+<thead>
+<tr class="header">
+<th>Number</th>
+<th>FriendlyName</th>
+<th>接続</th>
+<th>容量</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>WD_BLACK SN850X 1000GB</td>
+<td>NVMe</td>
+<td>約1TB・Windows内蔵、触らない</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>ADATA SC750</td>
+<td>USB</td>
+<td>約2TB・外付け</td>
+</tr>
+</tbody>
+</table>
+<p><strong>番号・ドライブ文字は差し直しで変わり得る。</strong>
+上の1やD:を決め打ちしない。USB接続前後で比較する。Get-Diskに存在しないなら、接続・端子・差し込みを確認する。</p>
+<p>対象を目視で特定した後、パーティションとボリュームを確認する。</p>
+<pre class="powershell"><code>$n = Read-Host &#39;確認したUSBのDisk Number&#39;
+Get-Disk -Number ([int]$n) | Format-List Number,FriendlyName,BusType,Size
+Get-Partition -DiskNumber ([int]$n) | Get-Volume |
+  Format-Table DriveLetter,FileSystemLabel,FileSystem,Size,SizeRemaining</code></pre>
+<p>当時のD:の例。現在のドライブ文字を確認してから入力する。</p>
+<pre class="powershell"><code>Get-ChildItem D:\ -Force</code></pre>
+<p>隠しフォルダーのみ表示されても、他パーティションや旧データがない証明ではない。消去の承認は別に必要。</p>
+<h3 id="git-bashからwindowsコマンドを呼び出す">Git
+BashからWindowsコマンドを呼び出す</h3>
+<pre class="bash"><code>powershell.exe -NoProfile -Command &quot;Get-Disk | Format-Table Number,FriendlyName,BusType,Size,OperationalStatus&quot;</code></pre>
+<h2
+id="オープンソースの書込みツールを使い分ける">07　オープンソースの書込みツールを使い分ける</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ツール</th>
+<th>主な用途</th>
+<th>今回の実績</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://rufus.ie/ja/">Rufus</a></td>
+<td>ISOから起動USBを作成。設定を確認しやすい</td>
+<td>OmarchyをDDモードで書込み完了表示、起動未成功</td>
+</tr>
+<tr class="even">
+<td><a href="https://etcher.io/">Etcher</a></td>
+<td>ISO選択→媒体選択→書込み</td>
+<td>OmarchyとUbuntuの完了表示を確認</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.ventoy.net/en/doc_start.html">Ventoy</a></td>
+<td>専用USBに複数のISOを置き、選んで起動</td>
+<td>1.1.19
+UEFI起動・ISO照合PASS。標準起動FAIL、設定置換＋nomodesetで限定PASS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rufuswindows今回4.16.2445">Rufus（Windows・今回4.16.2445）</h3>
+<ol type="1">
+<li>公式からWindows x64用を取得し、起動する。</li>
+<li>デバイスの型番・容量を再確認。ブートの種類から検証済みISOを指定。</li>
+<li>今回はハイブリッドISO検出後、DDイメージモードを選択した。他のOSではそのOSの公式手順に従う。</li>
+<li>対象の消去を明示確認してから開始。緑の完了表示を確認。</li>
+<li>書込み後Windowsがフォーマットを求めても、起動メディアとして使用中はキャンセルする。完了は実機起動の保証ではない。</li>
+</ol>
+<p>Alt+F / USB HDD一覧表示は例外的な設定。<a
+href="https://github.com/pbatard/rufus/wiki/FAQ">Rufus
+FAQ</a>では、通常は誤消去防止のためUSB
+HDDを非表示にしていると説明されている。今後は専用USBメモリを標準とする。</p>
+<h3 id="etcherwindows">Etcher（Windows）</h3>
+<p>Flash from file → 検証済みISO、Select target → 型番・容量確認、Flash!
+→ 対象のデータ消去に同意できる場合のみ実行。Flash Completed / Successful
+target表示と検証設定を記録する。完了表示だけから独立した読戻し検証を実施したと断定しない。</p>
+<h3 id="ventoy実機追試済み">Ventoy（実機追試済み）</h3>
+<p><a
+href="https://www.ventoy.net/en/download.html">公式ダウンロード</a>からZIPを取得し、掲載ハッシュを確認して展開。空の専用USBを準備してVentoy2Diskで対象を確認し、消去承認後に初期導入する。その後データ領域にISOをコピーし、起動時に選択。コピー前後のSHA-256照合も行う。元ISOを保持する。実機での検証結果と診断設定については第13章を参照。</p>
+<h2
+id="uefiからライブ起動受入確認">08　UEFIからライブ起動・受入確認</h2>
+<ol type="1">
+<li>UEFIで起動専用USBが表示されるか確認。今回の新PCはASRock B850
+TW、F11の起動選択で外付けSSDを認識した。</li>
+<li><a
+href="https://omarchy.org/manual/getting-started/">Omarchy公式導入手順</a>によれば、導入メディア起動時はSecure
+Bootを無効にし、TPM
+2.0は有効のままにする。既存OSへの影響・回復キーを事前確認し、元設定を記録。</li>
+<li>Omarchyの歓迎画面に到達した場合、現行マニュアルではSpaceで試用環境を起動可能。v0.2で歓迎画面・Spaceによる試用デスクトップ到達を確認（nomodeset条件）。</li>
+<li>画面・入力・無線・ディスクを確認。インストール開始は別工程。対象の全消去を承認するまでは実行しない。</li>
+<li>Secure
+Boot再有効化は導入後に公式のセットアップ手順を確認して実施する。</li>
+</ol>
+<h3
+id="linux端末ディスクを識別今回ubuntuライブ">Linux端末：ディスクを識別（今回Ubuntuライブ）</h3>
+<pre class="bash"><code>lsblk -o NAME,SIZE,MODEL,TRAN</code></pre>
+<p>当時の観測： - sda 1.8T ADATA SC750 usb（外付け2TB） - nvme0n1 931.5G
+WD Blue SN5100 1TB nvme（新PC内蔵）</p>
+<p>/dev/sdaなどの名前は変わり得るので決め打ち禁止。表示だけで空き・消去可能と断定しない。</p>
+<h3 id="linux端末gpuとドライバ情報">Linux端末：GPUとドライバ情報</h3>
+<pre class="bash"><code>lspci -nnk | grep -A 3 -E &#39;VGA|3D|Display&#39;</code></pre>
+<p>RTX 5060（10de:2d05）とAMD内蔵GPU（1002:164e）を観測。Kernel
+modulesは候補、Kernel driver in
+useが使用中のドライバ。候補表示でGPU動作成功とは判断できない。</p>
+<h3
+id="ubuntuのみ推奨ドライバの照会">Ubuntuのみ：推奨ドライバの照会</h3>
+<pre class="bash"><code>ubuntu-drivers devices</code></pre>
+<p>今回の推奨表示は
+nvidia-driver-595-open。これは観測時のUbuntuの候補であり、Omarchyにも同じパッケージ名が使えると断定しない。ドライバ導入は公式手順・復旧手段を確認した後の別工程。</p>
+<h2
+id="黒画面を比較実験で切り分ける">09　黒画面を比較実験で切り分ける</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>観測</th>
+<th>次の確認</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WindowsでUSB自体が見えない</td>
+<td>Get-Disk、物理接続、端子</td>
+</tr>
+<tr class="even">
+<td>UEFIで起動候補が見えない</td>
+<td>書込み、起動順序、UEFI設定</td>
+</tr>
+<tr class="odd">
+<td>ロゴは出るがGRUBが見えない</td>
+<td>ISOのGRUB設定、起動メニュー、画面出力</td>
+</tr>
+<tr class="even">
+<td>GRUBは表示されるが通常起動が停止</td>
+<td>Safe graphics等、条件を1つずつ比較</td>
+</tr>
+<tr class="odd">
+<td>ライブ環境に到達</td>
+<td>起動パラメータ、GPU、ネットワーク、ディスクを記録</td>
+</tr>
+</tbody>
+</table>
+<p>今日のUbuntu対照試験では、通常起動がスプラッシュ画面で停止したが、Safe
+graphicsでデスクトップが表示された。</p>
+<p><strong>Ubuntuライブ端末</strong></p>
+<pre class="bash"><code>cat /proc/cmdline</code></pre>
+<p>実際の出力：</p>
+<pre class="text"><code>BOOT_IMAGE=/casper/vmlinuz nomodeset --- quiet splash</code></pre>
+<p>nomodesetはカーネルの通常のモード設定を抑えるオプション（<a
+href="https://docs.kernel.org/admin-guide/kernel-parameters.html">カーネル文書</a>）。画面が出た事実と、グラフィックス初期化に問題があるという仮説を分ける。GPU故障や特定のドライバ不具合は未確定。nomodesetは診断用で、通常のGPU性能やHyprlandの動作を保証しない。</p>
+<h2
+id="オープンソフトウェアの活用ソースを読む">10　オープンソフトウェアの活用：ソースを読む</h2>
+<p>オープンソースを利用する利点は、単なる無償利用ではなく、仕様、公開コード、変更履歴、Issue、ライセンスをたどれること。公開されていても安全や無欠陥を保証するわけではない。</p>
+<h3
+id="powershellisoを読み取り専用で調べる">PowerShell：ISOを読み取り専用で調べる</h3>
+<p>今日Windowsで実施した操作を、安全な後処理込みの形に整理した例。</p>
+<pre class="powershell"><code>$iso = &quot;$HOME\Downloads\omarchy-4.6.1-x86.iso&quot;
+$v = Mount-DiskImage -ImagePath $iso -Access ReadOnly -PassThru | Get-Volume
+try {
+  if (-not $v.DriveLetter) { throw &#39;ISOのドライブ文字を確認できません&#39; }
+  Get-Content &quot;$($v.DriveLetter):\boot\grub\grub.cfg&quot;
+} finally {
+  Dismount-DiskImage -ImagePath $iso
+}</code></pre>
+<p>実物ISOから読んだ重要部分：</p>
+<pre class="text"><code>default=archlinux
+timeout=0
+timeout_style=hidden</code></pre>
+<p>メニューを隠して即時起動する指定。起動項目のlinux行にnomodesetがないことも確認。これだけで黒画面の発生段階は確定できない。元ISOは変更しない。</p>
+<ul>
+<li><a
+href="https://github.com/omacom/omarchy">Omarchy公開リポジトリ</a>でRelease・Issue・Codeを調べる。</li>
+<li><a href="https://github.com/omacom/omarchy-iso">Omarchy
+ISO公開リポジトリ</a>と、<a
+href="https://github.com/omacom/omarchy-iso/blob/c8bc21bac3dad0c93c2056b39fdf60d9bd067827/configs/grub/grub.cfg">今回参照した固定コミットのGRUB設定</a>を実物ISOの内容と見比べた。公開リポジトリの最新mainが実物と同じとは限らない。</li>
+<li><a href="https://github.com/pbatard/rufus">Rufusのソース</a>、<a
+href="https://github.com/balena-io/etcher">Etcherのソース</a>、<a
+href="https://github.com/ventoy/Ventoy">Ventoyのソース</a>でもREADME、Release、License、Issueを確認できる。</li>
+<li><a
+href="https://www.ventoy.net/en/plugin_bootconf_replace.html">Ventoyの起動設定一時置換機能</a>で元ISOを維持したままGRUBメニュー可視化・診断起動を比較した。v0.2の実機で文字メニュー表示、nomodesetによるライブ起動に成功（第13章）。</li>
+</ul>
+<p>公開Issueの対策は、OS版、GPU型番、起動方式、ログを比較し、戻せる変更を1つずつ試す。個体番号や個人情報を公開する前に除去する。</p>
+<h2 id="コマンドの異常時早見表">11　コマンドの異常時早見表</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>症状</th>
+<th>考え方と対応</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PowerShellでgpgが見つからない</td>
+<td>Git Bashでgpg –versionを確認</td>
+</tr>
+<tr class="even">
+<td>Git BashでGet-Diskがcommand not found</td>
+<td>PowerShellを開くか、powershell.exe経由で実行</td>
+</tr>
+<tr class="odd">
+<td>貼付時に ^[[200~ が混入</td>
+<td>Ctrl+Cで中止し、コマンドを手入力。一行ずつ確認</td>
+</tr>
+<tr class="even">
+<td>sha256sumでNo such file</td>
+<td>pwd、ls -lh、ファイル名を確認</td>
+</tr>
+<tr class="odd">
+<td>GPGでNo public key</td>
+<td>公式指紋を確認して公開鍵を取得</td>
+</tr>
+<tr class="even">
+<td>USBが見えない</td>
+<td>Get-Disk、差し込みを確認。今回は差し込み不足の実例あり</td>
+</tr>
+<tr class="odd">
+<td>書込み後にフォーマット要求</td>
+<td>起動メディア使用中はキャンセル、実機起動を試す</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="次回のためのチェック票未記入">12　次回のためのチェック票（未記入）</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />CPUアーキテクチャ、ISO版と公式URLを確認</label></li>
+<li><label><input
+type="checkbox" />ISO・SHA-256期待値・署名ファイルを取得し保持</label></li>
+<li><label><input type="checkbox" />SHA-256一致</label></li>
+<li><label><input
+type="checkbox" />署名検証成功・公式公開鍵指紋を照合</label></li>
+<li><label><input
+type="checkbox" />消去対象を型番・容量・接続方式で確認</label></li>
+<li><label><input
+type="checkbox" />書込みツール版・モード・検証設定・完了を記録</label></li>
+<li><label><input
+type="checkbox" />UEFI元設定・変更項目を記録</label></li>
+<li><label><input
+type="checkbox" />ライブ環境で画面・入力・無線・GPU・ディスク確認</label></li>
+<li><label><input
+type="checkbox" />OS導入の対象・方式・消去承認・バックアップを別確認</label></li>
+<li><label><input
+type="checkbox" />原本・ログ・写真・SHA-256を独立保全し照合</label></li>
+</ul>
+<p>記録項目：日時（JST）、作業者、PC、リリース、公式URL、ISO名・容量、SHA-256値、鍵の指紋、署名結果・警告・終了コード、ツール版、媒体、書込みモード、UEFI設定、起動結果、次の変更点。個体番号等は本人限定の原本にのみ残し、公開用は別に作る。</p>
+<h3
+id="先行判定2026-12-1618時台v0.1時点結果は当時の記録">先行判定（2026-12-16・18時台、v0.1時点。結果は当時の記録）</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>試験</th>
+<th>実績</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Omarchy 4.6.1</td>
+<td>SHA-256一致（所有者報告）、Good signature、公式指紋一致</td>
+</tr>
+<tr class="even">
+<td>Ubuntu 26.04.1</td>
+<td>署名付きリストのGood signature、公式指紋、目的ISOのOK</td>
+</tr>
+<tr class="odd">
+<td>Rufus / Etcher</td>
+<td>書込み完了表示。Omarchyは黒画面が共通</td>
+</tr>
+<tr class="even">
+<td>Ubuntuライブ</td>
+<td>Safe graphicsで起動、GPU識別・無線接続・ディスク識別・nomodeset</td>
+</tr>
+<tr class="odd">
+<td>Omarchy</td>
+<td>起動未成功、内部ディスクへの導入未実施</td>
+</tr>
+<tr class="even">
+<td>原本</td>
+<td>初回UEFI写真ZIPはLibraryと本人限定Google
+Driveに保全・読み戻し済み。Windows Vaultは後日</td>
+</tr>
+<tr class="odd">
+<td>次工程</td>
+<td>起動専用USBの準備・Ventoy等での起動診断。未実施</td>
+</tr>
+</tbody>
+</table>
+<h3 id="公式資料根拠">公式資料・根拠</h3>
+<p>公式ページは2026年12月16日に確認。実機結果は当日の対話・画面・コマンド出力から記録した。</p>
+<ul>
+<li>Omarchy：<a href="https://omarchy.org/">公式</a> / <a
+href="https://github.com/omacom/omarchy/releases">リリース</a> / <a
+href="https://omarchy.org/manual/security/">署名鍵</a> / <a
+href="https://omarchy.org/manual/getting-started/">導入手順</a></li>
+<li>Ubuntu：<a
+href="https://ubuntu.com/tutorials/how-to-verify-ubuntu">検証チュートリアル</a>
+/ <a
+href="https://documentation.ubuntu.com/security/software-integrity/image-verification/">セキュリティ文書</a>
+/ <a
+href="https://releases.ubuntu.com/26.04.1/SHA256SUMS">今回のSHA256SUMS</a></li>
+<li>Windows：<a
+href="https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-5.1">Get-FileHash</a>
+/ <a href="https://gitforwindows.org/">Git for Windows</a></li>
+<li>書込み：<a
+href="https://github.com/pbatard/rufus/wiki/FAQ">Rufus公式FAQ</a> / <a
+href="https://etcher.io/">Etcher</a> / <a
+href="https://www.ventoy.net/en/doc_start.html">Ventoy</a></li>
+<li>Linux：<a
+href="https://docs.kernel.org/admin-guide/kernel-parameters.html">カーネル起動パラメータ</a></li>
+<li>Linux Power Lab：<a
+href="https://github.com/tetsujisugimori-coder/linux-power-lab/pull/4">初回UEFIの記録（Draft
+PR #4）</a></li>
+</ul>
+<p><strong>理解チェック：</strong>
+SHA-256が一致していても、公開鍵の指紋が公式資料と異なったら、USBに書き込んでよいだろうか？
+期待値の取得元と署名の役割を意識して考える。</p>
+<p>編集環境：Work
+Cloud。実機観測は所有者のWindows・新Linux実機。新たに整理したコマンド例の全てを実機で再実行したわけではない。v0.1はDraft
+PR
+#5に登録済み。本版の正式採用・実機インストール・EAM正式認定は未実施。</p>
+<h2
+id="ventoyでgrubを可視化する今回の実機成功手順">13　VentoyでGRUBを可視化する（今回の実機成功手順）</h2>
+<h3 id="専用usbと検証済みiso">専用USBと検証済みISO</h3>
+<p>USBメモリは32GB・USB 3.2 Gen 1・Type-A。Ventoy
+1.1.19をUEFIで起動し、Omarchy 4.6.1 x86とUbuntu 26.04.1
+amd64を同じUSBから選択できた。USBへの初回書込みは対象全消去。SSD等は外し、型番・容量・BusTypeを確認後のみ行う。
+WindowsでVentoyのデータ領域（今回D:）へ2つのISOをそのままコピーし、次で照合した。</p>
+<pre class="powershell"><code>Get-FileHash D:\*.iso -Algorithm SHA256</code></pre>
+<p>Omarchyは期待値一致。Ubuntuはコピー中と思われるファイル使用中エラー（ハッシュ不一致ではない）→コピー終了後の個別再試行で期待値一致。NTFSからexFATへのプロパティ警告は付加属性の引継ぎ不可を示す。ISO本体の同一性はハッシュで確認する。D:は観測例で固定しない。</p>
+<h3 id="まず起動条件を比較">まず起動条件を比較</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>実機結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rufus DD、Etcher</td>
+<td>黒画面（先行観測）</td>
+</tr>
+<tr class="even">
+<td>Ventoy normal / grub2</td>
+<td>黒画面。Ctrl+Alt+F2反応なしとの報告</td>
+</tr>
+<tr class="odd">
+<td>GRUB文字表示・待機の設定置換、カーネル引数は元のまま</td>
+<td>メニュー表示。Returnで黒画面</td>
+</tr>
+<tr class="even">
+<td>同じメニューからEでlinux行末にnomodesetを追加</td>
+<td>歓迎画面まで起動、Spaceで試用デスクトップ表示</td>
+</tr>
+<tr class="odd">
+<td>試用環境でnvidia-smi</td>
+<td>RTX 5060が表示され、Hyprland等のGPU利用プロセスを確認</td>
+</tr>
+</tbody>
+</table>
+<p>この比較でGRUB表示成功とカーネル起動成功を分離した。nomodesetなしでは黒画面、追加で成功したが、故障箇所・原因ドライバは未確定。GPU利用表示は全グラフィックス機能、KMS、CUDA計算や高負荷の正常動作を保証しない。USB内ISOの真正性は保持され、内蔵SSDはインストールしていない。</p>
+<h3 id="windows-powershellgrub設定を読んで一時変更">Windows
+PowerShell：GRUB設定を読んで一時変更</h3>
+<p>元の検証済みISOを読み取り専用でマウントし、ドライブ文字を確認する。</p>
+<pre class="powershell"><code>$iso = &quot;$HOME\Downloads\omarchy-4.6.1-x86.iso&quot;
+$v = Mount-DiskImage -ImagePath $iso -Access ReadOnly -PassThru | Get-Volume
+$v | Format-Table DriveLetter,FileSystemLabel,Size
+Get-Content &quot;$($v.DriveLetter):\boot\grub\grub.cfg&quot;</code></pre>
+<p>実物ISOでは
+<code>terminal_output gfxterm</code>、<code>timeout=0</code>、<code>timeout_style=hidden</code>。GRUBの文字表示に切り替え、自動起動を止めるための変更はPowerShellのメモリ上で行う。下は<strong>今回の版で実行済み</strong>の3置換。別バージョンでは元のブロック構造を確認し、一致しない場合は中止する。</p>
+<pre class="powershell"><code>$cfg = Get-Content &quot;$($v.DriveLetter):\boot\grub\grub.cfg&quot; -Raw
+$cfg = $cfg -replace &#39;(?ms)^# Use graphics-mode output\r?\n.*?(?=^# Enable serial console)&#39;, &quot;terminal_input console`nterminal_output console`n`n&quot;
+$cfg = $cfg -replace &#39;(?m)^timeout=0\r?$&#39;, &#39;timeout=-1&#39;
+$cfg = $cfg -replace &#39;(?m)^timeout_style=hidden\r?$&#39;, &#39;timeout_style=menu&#39;
+$cfg</code></pre>
+<p><code>terminal_input console</code>・<code>terminal_output console</code>・<code>timeout=-1</code>・<code>timeout_style=menu</code>があり、元のlinux行・UUID・live_initrdが維持されていることを目視確認する。今回は
+<code>serial</code>
+ブロックは保持した。Linux引数にはまだnomodesetを追加しない。</p>
+<h3 id="windows-powershellventoyデータ領域へ登録">Windows
+PowerShell：Ventoyデータ領域へ登録</h3>
+<p><a href="https://www.ventoy.net/en/plugin_bootconf_replace.html">Boot
+Conf Replace Plugin</a>に従う。設定置換はnormal modeのみ有効。GRUB2
+modeやmemdisk modeでは使えない。
+実機のD:を決め打ちしない。今回はD:が専用32GB
+Ventoyであると事前確認済み。別端末では次の出力でUSB・容量・ラベルを照合してからD:を訂正する。</p>
+<pre class="powershell"><code>Get-Disk | Format-Table Number,FriendlyName,BusType,Size
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,FileSystem,Size</code></pre>
+<p>次は今回の実機成功ブロック。既存設定がある場合は上書きせず停止して、構造とバックアップを確認すること。</p>
+<pre class="powershell"><code>&amp; {
+    if ((Get-Volume -DriveLetter D).FileSystemLabel -ne &#39;Ventoy&#39;) {
+        throw &#39;Ventoyドライブではありません&#39;
+    }
+    if (Test-Path &#39;D:\ventoy\ventoy.json&#39;) {
+        throw &#39;既存の設定ファイルがあります&#39;
+    }
+    if (Test-Path &#39;D:\ventoy\omarchy-debug.cfg&#39;) {
+        throw &#39;既存の診断ファイルがあります&#39;
+    }
+    New-Item -ItemType Directory -Path &#39;D:\ventoy&#39; -Force | Out-Null
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    [IO.File]::WriteAllText(
+        &#39;D:\ventoy\omarchy-debug.cfg&#39;,
+        ($cfg -replace &quot;`r`n&quot;, &quot;`n&quot;),
+        $utf8
+    )
+    $json = @{
+        conf_replace = @(
+            @{
+                iso = &#39;/omarchy-4.6.1-x86.iso&#39;
+                org = &#39;/boot/grub/grub.cfg&#39;
+                new = &#39;/ventoy/omarchy-debug.cfg&#39;
+            }
+        )
+    } | ConvertTo-Json -Depth 5
+    [IO.File]::WriteAllText(&#39;D:\ventoy\ventoy.json&#39;, $json, $utf8)
+    Get-ChildItem &#39;D:\ventoy&#39;
+    Get-Content &#39;D:\ventoy\ventoy.json&#39;
+}</code></pre>
+<p>実機では20:59 JSTに <code>omarchy-debug.cfg</code> 2936
+bytes、<code>ventoy.json</code> 299
+bytesの作成・表示を確認（ファイルの実バイト採取・SHA-256は未実施）。ファイルを確認してからISOを解除、USBを安全に取り外す。</p>
+<pre class="powershell"><code>Dismount-DiskImage -ImagePath $iso</code></pre>
+<h3 id="grub画面で診断起動">GRUB画面で診断起動</h3>
+<ol type="1">
+<li>新PCでF11→UEFI USB→Ventoy→Omarchy→normal mode。</li>
+<li>文字GRUBメニューが表示されたら
+E。Returnは直ちに標準起動するため注意。</li>
+<li>linux行の論理的末尾（今回
+<code>intel_idle.states_off=0x3fc</code>）に半角スペースと
+<code>nomodeset</code> を追加。他の行は変更しない。</li>
+<li>Ctrl+XまたはF10でその起動だけを実行する。歓迎画面でSpaceを押す。Returnはインストールの入口であり、対象の消去確認までは進めない。</li>
+<li>ライブ起動後、実際の起動引数を確認する。再起動でE編集が失われることに注意。</li>
+</ol>
+<pre class="bash"><code>cat /proc/cmdline
+lspci -nnk
+nvidia-smi</code></pre>
+<p>参考：<a
+href="https://docs.kernel.org/admin-guide/kernel-parameters.html">Linux
+kernel parameters</a> / <a
+href="https://github.com/omacom/omarchy/issues/7045">Omarchy Issue
+#7045</a>（RTX 5060
+Tiで同種の報告、同一原因の証明ではない）。GRUB文字表示とnomodesetの切分けは今回の実機で成功。永続インストール後の起動では別のブートローダー設定が使われる場合があるため、診断設定の継承を前提にしない。</p>
+<h2
+id="ライブ環境受入試験と次の研究v0.2時点の記録">14　ライブ環境受入試験と次の研究（v0.2時点の記録）</h2>
+<p>以下はv0.2当時の記録。最新の結果は第15〜18章を参照。まずライブ環境を活用して観測記録を採る。再起動で一時設定・ログが消える可能性があるため、公開用と本人限定の原本を区別して保存する。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>確認方法</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>起動引数・GPU</td>
+<td>cat /proc/cmdline、lspci -nnk、nvidia-smi</td>
+<td>限定PASS（写真）</td>
+</tr>
+<tr class="even">
+<td>画面・解像度</td>
+<td>hyprctl monitors</td>
+<td>表示PASS、解像度詳細未確認</td>
+</tr>
+<tr class="odd">
+<td>キーボード</td>
+<td>Super+Space→Setup→Keyboard→Keyboard
+Inputs（メニューは版差あり）</td>
+<td>US配列を観測、Japanese設定未完了</td>
+</tr>
+<tr class="even">
+<td>無線・ネット</td>
+<td>nmcli device status、必要に応じ接続確認</td>
+<td>Omarchy未試験</td>
+</tr>
+<tr class="odd">
+<td>音声</td>
+<td>出力デバイス選択と短い再生</td>
+<td>未試験</td>
+</tr>
+<tr class="even">
+<td>ディスク識別</td>
+<td>lsblk -o NAME,SIZE,MODEL,TRAN</td>
+<td>Ubuntuで先行確認、Omarchy未試験</td>
+</tr>
+<tr class="odd">
+<td>カーネル・ドライバログ</td>
+<td>uname -r、journalctl -b -k –no-pager</td>
+<td>完全な生ログ未取得</td>
+</tr>
+<tr class="even">
+<td>GPU加速・CUDA</td>
+<td>別途短い安全な試験と負荷評価</td>
+<td>未試験</td>
+</tr>
+</tbody>
+</table>
+<p>権限エラー時は無理に操作しない。診断ログにはユーザー名・シリアル・ネットワーク識別情報が含まれ得るため、公開前に別コピーをマスクする。日本語配列と日本語変換は別設定。</p>
+<p><strong>次期提案（所有者承認済み・実装未済）</strong>： - 同一USB内で
+Normal / Safe Graphics (nomodeset) / Verbose Diagnostic Boot
+を選ぶ3方式診断メニューを研究する。既存の成功設定を別名で保存し、変更は一変数ずつ比較する。verboseはquietやloglevel等を切り分けて記録。元ISOは保持。
+-
+インストール後の黒画面復旧方法（再起動・回復媒体・実際のブートローダーとパラメータ設定）を事前に確認する。
+- 外付け2TB
+SSDは外したまま、内蔵1TBの型番・容量・接続を確認。対象消去の個別明示承認が得られるまでは内蔵SSDへ書き込まない。
+-
+6部門：ハードウェアとドライバ、Linux基礎、起動復旧、Omarchy/UI、開発ローカルAI、独立保全運用。共同研究候補は
+Intelligent UI Museum／Visual Presentation Lab／Loading
+Museum／Execution Trust Lab／Git Preservation Gate／Storage Reliability
+Lab。登録と各共同実装は区別する。</p>
+<p>理解チェック：GRUB表示成功、Linux起動成功、GPU認識・利用、GPUの全機能正常、インストール後の再起動成功はなぜそれぞれ別の判定か。</p>
+<h2
+id="ライブ環境で受入試験を行うv0.3追試">15　ライブ環境で受入試験を行う（v0.3追試）</h2>
+<h3 id="キーボードと日本語入力は別物">キーボードと日本語入力は別物</h3>
+<p>Omarchyメニュー（Super+Space）からキーボード配列 Japanese (JIS)
+を選ぶ。記号 |
+の入力を実際に確認する。Japanese入力メソッド（Fcitx5/Mozc）も別に設定する。画面やメニュー名は版に依存する。</p>
+<pre class="bash"><code>omarchy setup input</code></pre>
+<p>Super+I、半角/全角等で切替し、ブラウザの入力欄でローマ字→ひらがな→漢字→確定、英数への復帰を検査する。今回はひらがなのChatGPT送信を確認したが、漢字変換と再起動後のIMEは未確認。ターミナルで貼り付けは
+Ctrl+Shift+V、コピーは Ctrl+Shift+C が一般的。Ctrl+C
+は処理中断（アプリや選択状態による差あり）。ライブ設定は永続化されない場合がある。</p>
+<h3
+id="無線lan認識無線有効接続通信の順">無線LAN：認識→無線有効→接続→通信の順</h3>
+<p>まず診断だけ行う。</p>
+<pre class="bash"><code>nmcli radio
+nmcli device status
+rfkill list</code></pre>
+<p>今回、無線LANは認識されていたがWIFI disabled、Soft blocked yes、Hard
+blocked noであった。必要な場合のみ無線を有効にする。</p>
+<pre class="bash"><code>nmcli radio wifi on
+nmcli device wifi list</code></pre>
+<p>今回は有効化後にスキャン成功、次の一覧が空になる場面もあった。接続はTUI（文字ベースの操作メニュー）でも選べる。</p>
+<pre class="bash"><code>nmtui</code></pre>
+<p>Activate a connection → 自宅の接続先 →
+パスワード入力。SSID左側のアスタリスクと端末の接続状態を確認する。SSID、MAC、BSSID、パスワードを公開しない。CLIで接続する場合は、手入力の識別子を自分のSSIDに置き換え、パスワードはプロンプトで入力する（今回未実行）。</p>
+<pre class="bash"><code>nmcli --ask device wifi connect &quot;YOUR_SSID&quot;</code></pre>
+<h3 id="cpuメモリssdと音声">CPU、メモリ、SSDと音声</h3>
+<p>音量を抑えて音声再生を試す（所有者から出力確認）。再度ディスクを読み取り専用で識別する。</p>
+<pre class="bash"><code>lsblk -o NAME,SIZE,MODEL,TRAN
+lscpu
+free -h
+hyprctl monitors</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>確認項目</th>
+<th>実機観測（ライブ）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CPU</td>
+<td>AMD Ryzen 7
+7700、8物理コア/16論理スレッド、AMD-V、AVX2/AVX-512フラグ</td>
+</tr>
+<tr class="even">
+<td>RAM</td>
+<td>30 GiB利用可能総量、4.4 GiB使用、26 GiB
+available。搭載32GB仕様と整合、完全メモリ試験は未実施</td>
+</tr>
+<tr class="odd">
+<td>スワップ</td>
+<td>zram0 8 GiB、使用0</td>
+</tr>
+<tr class="even">
+<td>内蔵SSD</td>
+<td>nvme0n1 / WD Blue SN5100 1TB / 931.5 GiB / nvme</td>
+</tr>
+<tr class="odd">
+<td>USB</td>
+<td>sda / Victor USB 3.0 / 28.9 GiB / usb</td>
+</tr>
+<tr class="even">
+<td>画面</td>
+<td>ViewSonic 1920×1080、DRM backend、hardware cursor
+true。現行リフレッシュレートは未確定</td>
+</tr>
+</tbody>
+</table>
+<p>容量の単位に注意。1 TBの10進表記は約931 GiB。free の available
+は解放可能なキャッシュも含む見積もりであり、free
+だけで余裕を判断しない。外付け2TBは一覧に存在しなかった。名前は次回変わり得るので型番・容量・接続で選ぶ。</p>
+<h2 id="内蔵ssdへの導入と初回起動">16　内蔵SSDへの導入と初回起動</h2>
+<p><strong>消去境界：</strong>
+全領域インストールは選択したディスクを消去する。対象と既存データの扱いを所有者が明示承認するまで進まない。外付けストレージを外し、USBと内蔵SSDを識別する。暗号化のパスワードは所有者自身が管理し、ログに残さない。</p>
+<p>今回、WD Blue SN5100
+1TBの全領域使用・既存データ消去を所有者が承認した。Ventoyの成功条件（normal
+mode＋設定置換＋一時nomodeset）で起動し、歓迎画面ではSpace（試用）ではなくReturn（導入開始）。インストール設定及び対象を再確認して進める。今回、所有者が操作を完了してから画像を報告したため、個々の選択画面・ディスク選択の直接証拠は未採取。インストーラー完了表示は
+<strong>14.12秒</strong>（全工程の計測値ではない）。完了画面の指示に従いUSBを取り外して再起動。初回デスクトップ表示を確認した。物理的なUSB取外しの写真はなく、後続のルート引数が導入環境を支持する。</p>
+<p>参考：<a href="https://omarchy.org/manual/getting-started/">Omarchy
+Getting Started</a> / <a
+href="https://github.com/omacom/omarchy-iso">Omarchy ISO</a>。</p>
+<h3
+id="インストール後の診断読み取り">インストール後の診断（読み取り）</h3>
+<pre class="bash"><code>cat /proc/cmdline
+nvidia-smi</code></pre>
+<p>23:25 JSTの所有者貼付：ルートデバイスは
+/dev/mapper/root、rootfstype=btrfs、rootflags=subvol=@、cryptdevice/rd.luksの指定あり。識別子は非公開。nomodesetなし。通常起動時にRTX
+5060、NVIDIA-SMI/KMD 620.85.02、CUDA UMD 13.5、VRAM 458/8151 MiB、GPU
+30℃、9/145W、GPU-Util 0%、Disp.A
+Onを確認。Hyprland、quickshell、XwaylandのGPU使用が表示された。名称が途中省略されたC+Gプロセスの同定はしていない。CUDA
+UMD値はCUDA実演算の合格を意味しない。</p>
+<p>事実は「ライブ起動はnomodesetで回避、導入後はnomodesetなしで起動」。根本原因、特定KMS構成、インストール後の永続ブート設定の詳細は未確定。黒画面再発時は直ちに再インストールせず、復旧媒体と実際のブートローダーを調べる。</p>
+<h2
+id="永続設定再起動後のネットワーク受入">17　永続設定・再起動後のネットワーク受入</h2>
+<pre class="bash"><code>nmcli -f NAME,TYPE,AUTOCONNECT connection show</code></pre>
+<p>インストール後のWi-Fi接続プロファイルでAUTOCONNECT「はい」を確認。再起動はメニューの電源操作、またはターミナルから正常終了処理を経て実行する。編集中の文書を保存してから操作する。</p>
+<pre class="bash"><code>reboot</code></pre>
+<p>再起動直後に所有者が未接続と報告したが、その後23:33の写真でWIFI有効、接続済み、Soft/Hard
+blocked
+noを確認した。起動時の接続遅延は仮説であり、秒数、手動操作の有無、連続反復の記録は不足している。自動接続設定はPASS、再起動後の接続到達はPASS、無介入・所要時間は未確定。すぐ設定変更せず、次回は介入なしの起動と接続までの時間を記録する。</p>
+<pre class="bash"><code>ping -c 4 1.1.1.1
+ping -c 4 google.com</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>試験</th>
+<th>通信方式</th>
+<th>送受信</th>
+<th>損失</th>
+<th>平均応答</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.1.1.1</td>
+<td>IPv4</td>
+<td>4/4</td>
+<td>0%</td>
+<td>4.873 ms</td>
+</tr>
+<tr class="even">
+<td>google.com</td>
+<td>IPv6（名前解決後）</td>
+<td>4/4</td>
+<td>0%</td>
+<td>7.122 ms</td>
+</tr>
+</tbody>
+</table>
+<p>別の宛先なのでIPv4/IPv6の性能優劣は比較できない。短時間の疎通試験であり、帯域や長時間安定性を測っていない。pingが拒否されてもウェブ通信可能な場合がある。SSID・MAC等の識別子は公開用資料から除外した。</p>
+<h2
+id="githubへの移行と次の受入ゲート">18　GitHubへの移行と次の受入ゲート</h2>
+<p>ブラウザでは通常のGitHubサイトを利用できる。まずネットワークの疎通とツールの有無を分離する。以下は新PCでの確認用（今回まだ実行していない）。認証情報をチャットに貼らない。</p>
+<pre class="bash"><code>curl -I --max-time 15 https://github.com
+git --version
+git ls-remote https://github.com/tetsujisugimori-coder/linux-power-lab.git HEAD
+gh --version</code></pre>
+<p>URLへHTTP応答があれば到達、git
+ls-remoteがHEADを返せばGitの読取経路を確認。非公開リポジトリでは認証が別途必要。GitHub
+CLIが存在する場合、gh auth status
+で認証状態を確認する。必要な認証は本人操作で行う。既存方針どおり
+mainへの直接変更は禁止し、作業ブランチ・PR経由とする。今回の登録作業はChatGPT側（Work
+Cloud・GitHub連携）で行う。新PC自身のGitHub認証・Git/gh実動作は未実証。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>受入区分</th>
+<th>v0.3時点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>基本導入・SSD環境表示</td>
+<td>限定PASS（完了画面、再起動後表示、暗号化ルート引数）</td>
+</tr>
+<tr class="even">
+<td>通常起動・GPU認識とデスクトップ利用</td>
+<td>限定PASS（実出力）</td>
+</tr>
+<tr class="odd">
+<td>日本語・音声</td>
+<td>ライブ限定PASS、導入後再確認・漢字変換未確認</td>
+</tr>
+<tr class="even">
+<td>ネットワーク</td>
+<td>IPv4/IPv6短時間疎通PASS、自動接続設定PASS、無介入反復未確認</td>
+</tr>
+<tr class="odd">
+<td>原証拠</td>
+<td>写真と会話記録を分離、固定ZIPと再取得照合を別保全票で管理</td>
+</tr>
+<tr class="even">
+<td>正式受入</td>
+<td>HOLD（反復起動、長時間試験、GPU/CUDA演算、更新、独立技術審査、CI、物理保全基盤認定）</td>
+</tr>
+</tbody>
+</table>
+<p>次期：Git/gh/Codex
+CLI・Node/Python・Ollama/CUDA、開発環境、独立バックアップ、起動復旧経路、3方式診断メニューを段階的に研究する。6部門および横断共同研究候補を継続。更新は復旧経路とバックアップ確認後、1工程ずつ進める。この版は技術中間成果であり、採用・マージを意味しない。</p>
+<p>理解チェック：AUTOCONNECTが「はい」と、一度接続済みになったこと、無介入で何度も自動接続できることは、なぜ別の試験か。</p>
+</body>
+</html>
