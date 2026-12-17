@@ -1,0 +1,20 @@
+{
+  "schema": "linux-power-lab.setup-test/1",
+  "material_id": "omarchy-linux-reference",
+  "material_version": "0.2",
+  "overall": "NOT_TESTED",
+  "device": {"board": null, "uefi_version": null, "wifi_model": null, "wifi_usb_vid_pid": null, "installer": "Omarchy 4.6.1 x86_64", "install_target": "internal 1TB (confirm at device)"},
+  "handling": "記入は本人用。SSID、パスワード、復旧鍵、完全なシリアル番号やIPを公開しない。現用WindowsのUEFIは変更しない。",
+  "checks": [
+    {"id":"ARR-01","check":"付属品・ケーブル・マザー型番・無線型番を確認","status":"NOT_TESTED"},
+    {"id":"ARR-02","check":"公式x86 ISOと手元のSHA-256一致。書込対象を識別しバックアップ済み","status":"NOT_TESTED"},
+    {"id":"ARR-03","check":"一時UEFIブートで2TBインストーラを選択。対象PCだけ設定確認、TPMは消去しない","status":"NOT_TESTED"},
+    {"id":"ARR-04","check":"Spaceでライブ試用。画面・キーボード・マウス・内蔵1TB検出","status":"NOT_TESTED"},
+    {"id":"ARR-05","check":"USB認識、ドライバ認識、SSIDと電波、IP、経路、DNS、HTTPSを個別記録","status":"NOT_TESTED"},
+    {"id":"ARR-06","check":"消去承認前に内蔵1TBと起動中の外付け2TBをMODEL/容量/識別子で再照合。1件でも不明なら停止","status":"NOT_TESTED"},
+    {"id":"ARR-07","check":"インストール後は2TBを外して再起動。内蔵のみで起動、暗号化解除、GPU出力を確認","status":"NOT_TESTED"},
+    {"id":"ARR-08","check":"Mozcによる日本語入力と保存ファイル再取得、初回ユーザーデータバックアップ","status":"NOT_TESTED"},
+    {"id":"ARR-09","check":"iPhoneでPDFをファイルに保存し、機内モードで開く。HTMLは別試験としてコピー・戻る・JSON保存を確認","status":"NOT_TESTED"},
+    {"id":"ARR-10","check":"外付け2TB転用は内蔵起動・別復旧手段の成立後に別判断。再初期化未許可なら停止","status":"NOT_TESTED"}
+  ]
+}
