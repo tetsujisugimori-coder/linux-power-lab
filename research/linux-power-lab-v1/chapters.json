@@ -1,0 +1,379 @@
+[
+  {
+    "id": "linux-01",
+    "title": "Linuxとは何か",
+    "objective": "Linuxカーネルとユーザーが触るアプリの違いを説明できる",
+    "diagram": "機器 → カーネル → OSの道具 → アプリ",
+    "mnemonic": "土台と道具は別",
+    "windows": "Windowsにもカーネルとアプリがある。LinuxのGUIは一つに決まらない。",
+    "commands": [
+      {
+        "command": "uname -sr",
+        "expect": "Linux とカーネル版",
+        "stop": "インストール済みLinuxかWSLかを先に確認。WSLの出力は実機Omarchyの証拠ではない。"
+      }
+    ],
+    "exercise": "出力の先頭と後半を分けて記録する",
+    "hints": [
+      "最初の単語を見る",
+      "後半は版番号"
+    ],
+    "quiz": {
+      "prompt": "このコマンドでディストリビューション名は分かる？",
+      "answer": "いいえ。カーネル情報と製品名は別です。"
+    },
+    "recovery": "PowerShellで見つからない場合はLinuxのターミナルで再試行。",
+    "reference": {
+      "title": "Linux Kernel Documentation",
+      "url": "https://docs.kernel.org/"
+    }
+  },
+  {
+    "id": "linux-02",
+    "title": "ディストリビューション",
+    "objective": "Ubuntu・Arch・Omarchyを同じものと見なさない",
+    "diagram": "Linux核 ＋ アプリ配布 ＋ 設定方針 → ディストリビューション",
+    "mnemonic": "核が同じでも、配布は別",
+    "windows": "Windowsのエディション比較とは異なり、配布元・更新方法・既定設定も変わる。",
+    "commands": [
+      {
+        "command": "cat /etc/os-release",
+        "expect": "NAME または ID",
+        "stop": "表示がArchでもOmarchyの設定が入っている場合がある。これだけでOmarchy版を断定しない。"
+      }
+    ],
+    "exercise": "IDとカーネル名を別々に記録する",
+    "hints": [
+      "ID= を探す",
+      "unameと比較"
+    ],
+    "quiz": {
+      "prompt": "ArchにUbuntu用のapt手順を適用してよい？",
+      "answer": "いいえ。配布元とパッケージ管理を確認します。"
+    },
+    "recovery": "ファイルがない場合はシェルの実行先を確かめる。",
+    "reference": {
+      "title": "Arch Linux About",
+      "url": "https://archlinux.org/about/"
+    }
+  },
+  {
+    "id": "linux-03",
+    "title": "Omarchyの特徴",
+    "objective": "Arch基盤・Hyprland・Omarchyの設定の役割を区別する",
+    "diagram": "Arch ＋ Hyprland ＋ Omarchyの設定／ツール → 作業環境",
+    "mnemonic": "土台・画面・流儀",
+    "windows": "WindowsでいうOS・ウィンドウ操作・既定アプリに近い役割だが、1対1ではない。",
+    "commands": [
+      {
+        "command": "command -v omarchy",
+        "expect": "利用可能ならコマンドの場所",
+        "stop": "何も出ないときは別のLinux環境やPATHの違いを確認。すぐ導入しない。"
+      }
+    ],
+    "exercise": "ターミナルからOmarchyコマンドの有無だけを確認する",
+    "hints": [
+      "command -vは実行しない",
+      "出力と無出力を区別"
+    ],
+    "quiz": {
+      "prompt": "既存のOmarchy v0.2初期導入手順をこの教材が置き換える？",
+      "answer": "いいえ。導入・復旧は既存手引きと固定版資料を優先します。"
+    },
+    "recovery": "コマンド無出力でも既存設定を変更せず、マニュアルと環境を照合。",
+    "reference": {
+      "title": "Omarchy公式マニュアル",
+      "url": "https://learn.omacom.io/2/the-omarchy-manual"
+    }
+  },
+  {
+    "id": "linux-04",
+    "title": "デスクトップ",
+    "objective": "ウィンドウ・ワークスペース・フォーカスを区別する",
+    "diagram": "作業場 ⇄ 作業場 ／ 枠の中に窓 ／ 入力先は一つ",
+    "mnemonic": "場所と窓と入力先",
+    "windows": "Windowsの仮想デスクトップに似る。配列・ショートカットは構成によって異なる。",
+    "commands": [
+      {
+        "command": "hyprctl activeworkspace",
+        "expect": "現在のワークスペースIDや名前",
+        "stop": "Hyprlandのセッションで実行。別のデスクトップではこの手順は使わない。"
+      }
+    ],
+    "exercise": "Omarchyメニュー／公式Hotkeysを確認後に作業場を切り替え、同じコマンドでIDを記録",
+    "hints": [
+      "公式HotkeysでSuper＋数字を確認",
+      "切替前後のIDだけを比べる"
+    ],
+    "quiz": {
+      "prompt": "別の作業場に移ると元のアプリは終了する？",
+      "answer": "通常は終了せず、元の作業場に残ります。"
+    },
+    "recovery": "操作できないときは既定ショートカットを確認。終了・再起動は不要。",
+    "reference": {
+      "title": "Omarchy Hotkeys（掲載版を確認）",
+      "url": "https://learn.omacom.io/2/the-omarchy-manual/53/hotkeys"
+    }
+  },
+  {
+    "id": "linux-05",
+    "title": "ファイルとディレクトリ",
+    "objective": "ホーム、絶対パス、カレントディレクトリを区別する",
+    "diagram": "/ → home → 自分 ／ ~ はホーム ／ . は現在地",
+    "mnemonic": "場所を見てから名前を見る",
+    "windows": "Explorerの現在のフォルダーに似る。単一のパス木にドライブがマウントされる。",
+    "commands": [
+      {
+        "command": "pwd",
+        "expect": "現在地のパス",
+        "stop": "知らない場所で削除・移動しない。パスを共有する場合は個人名を伏せる。"
+      }
+    ],
+    "exercise": "ファイルマネージャーでホームを開き、ターミナルでは現在地を確認する",
+    "hints": [
+      "先頭 / が絶対パス",
+      "~ の表示は省略形"
+    ],
+    "quiz": {
+      "prompt": "相対パスの基準はいつもホーム？",
+      "answer": "いいえ。カレントディレクトリです。"
+    },
+    "recovery": "ファイルが見つからないときは名前の大文字小文字と現在地を確認。",
+    "reference": {
+      "title": "GNU Coreutils pwd",
+      "url": "https://www.gnu.org/software/coreutils/manual/html_node/pwd-invocation.html"
+    }
+  },
+  {
+    "id": "linux-06",
+    "title": "ターミナルとShell",
+    "objective": "ターミナル・シェル・コマンド・引数を言い分ける",
+    "diagram": "画面（端末） → 解釈するシェル → コマンド＋引数",
+    "mnemonic": "窓ではなく中の通訳",
+    "windows": "Windows Terminalが窓、PowerShellがシェルの一例。Bashとは文法が異なる。",
+    "commands": [
+      {
+        "command": "printf '%s\\n' 'hello Linux'",
+        "expect": "hello Linux の1行",
+        "stop": "半角の記号で入力。引用符を閉じないままの入力待ちはCtrl+Cで中止。"
+      }
+    ],
+    "exercise": "引用符なし／ありで比較する前に、スペースを含む文字列の意味を予想する",
+    "hints": [
+      "1個目の引用符は書式",
+      "2個目は1つの引数"
+    ],
+    "quiz": {
+      "prompt": "単語処理の一番手前は端末それともシェル？",
+      "answer": "通常、シェルが入力行を解釈します。"
+    },
+    "recovery": "入力待ちならCtrl+Cで戻る。解決にsudoは不要。",
+    "reference": {
+      "title": "GNU Bash manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html"
+    }
+  },
+  {
+    "id": "linux-07",
+    "title": "ユーザーと権限",
+    "objective": "所有者・グループ・他者の権限表示を読める",
+    "diagram": "自分 → グループ → その他 ／ r 読む・w 書く・x 実行／通過",
+    "mnemonic": "誰が何をできるか",
+    "windows": "Windowsのアクセス制御と目的は似るが、ACLや継承の仕組みは同一でない。",
+    "commands": [
+      {
+        "command": "ls -ld -- \"$HOME\"",
+        "expect": "権限と所有者・グループの1行",
+        "stop": "chmod 777 や sudo を対処として試さない。ホーム以外の権限は変更しない。"
+      }
+    ],
+    "exercise": "先頭のdと次の3組を分けて読む",
+    "hints": [
+      "dはディレクトリ",
+      "rwxを3文字ずつ"
+    ],
+    "quiz": {
+      "prompt": "xがディレクトリにあると何を意味する？",
+      "answer": "名前が分かる項目へパスをたどるための検索・通過権です。"
+    },
+    "recovery": "Permission deniedなら対象と所有者を確認し、必要なら管理者へ相談。",
+    "reference": {
+      "title": "ArchWiki Users and groups",
+      "url": "https://wiki.archlinux.org/title/Users_and_groups"
+    }
+  },
+  {
+    "id": "linux-08",
+    "title": "パッケージ管理",
+    "objective": "照会とインストール・更新を区別する",
+    "diagram": "配布元 → パッケージ管理器 → 版と依存関係 → アプリ",
+    "mnemonic": "まず照会、変更は別",
+    "windows": "wingetと似た管理機能だが、Archのリポジトリや更新単位とは異なる。",
+    "commands": [
+      {
+        "command": "pacman -Q pacman",
+        "expect": "インストール済みpacmanの版",
+        "stop": "-Qは照会だけ。単独の pacman -Sy や無断インストールはこの練習では実行しない。"
+      }
+    ],
+    "exercise": "照会結果を控え、導入済み版と公式資料の対象版を区別",
+    "hints": [
+      "-Qに注目",
+      "末尾が版"
+    ],
+    "quiz": {
+      "prompt": "更新せずインストール済み情報だけを読む操作は？",
+      "answer": "pacman -Q です。"
+    },
+    "recovery": "pacmanがなければ別ディストリビューションか確認。勝手に追加しない。",
+    "reference": {
+      "title": "ArchWiki Pacman",
+      "url": "https://wiki.archlinux.org/title/Pacman"
+    }
+  },
+  {
+    "id": "linux-09",
+    "title": "プロセスとサービス",
+    "objective": "現在動作中のプロセスと管理対象サービスは別だと説明できる",
+    "diagram": "実行ファイル → プロセス（PID） ／ systemd → サービス状態",
+    "mnemonic": "動いている≠自動起動",
+    "windows": "Task ManagerのプロセスとWindows Servicesの関係に近い。",
+    "commands": [
+      {
+        "command": "systemctl --no-pager --type=service --state=running list-units",
+        "expect": "動作中のサービス一覧",
+        "stop": "停止・再起動・killは実行しない。WSLなどではsystemd未使用の場合がある。"
+      }
+    ],
+    "exercise": "列のUNITとACTIVEを探し、一覧が現在状態であることを確かめる",
+    "hints": [
+      "runningのフィルターを確認",
+      "起動設定は別"
+    ],
+    "quiz": {
+      "prompt": "動作中なら必ず次回も自動起動する？",
+      "answer": "いいえ。現在の状態と起動設定は別です。"
+    },
+    "recovery": "systemdが利用できないエラーなら実行環境を記録。別環境で再試行。",
+    "reference": {
+      "title": "systemd systemctl manual",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"
+    }
+  },
+  {
+    "id": "linux-10",
+    "title": "ネットワーク",
+    "objective": "認識・電波・IP・DNS・外部疎通を段階分離する",
+    "diagram": "USB認識 → インターフェース → アクセス先 → IP → DNS → HTTPS",
+    "mnemonic": "手前から一段ずつ",
+    "windows": "Device Manager、ネットワーク設定、ipconfigにまたがる確認に近い。",
+    "commands": [
+      {
+        "command": "nmcli device status",
+        "expect": "デバイスの種類と状態",
+        "stop": "MACやSSIDなど個人情報は共有前に伏せる。既存接続設定を削除しない。"
+      }
+    ],
+    "exercise": "Wi‑Fiがない場合は設定変更より先に、外付子機が認識されるか切り分ける",
+    "hints": [
+      "wifi行を探す",
+      "接続済みとDNS成功は別"
+    ],
+    "quiz": {
+      "prompt": "IPが表示されたらDNSも正常と確定？",
+      "answer": "いいえ。DNSやHTTPSは別に確認します。"
+    },
+    "recovery": "NetworkManager採用環境なら、子機はlsusb、IPはip -br address、DNSはgetent hosts omarchy.org。実機初期導入はv0.2を参照。",
+    "reference": {
+      "title": "ArchWiki NetworkManager",
+      "url": "https://wiki.archlinux.org/title/NetworkManager"
+    }
+  },
+  {
+    "id": "linux-11",
+    "title": "開発環境",
+    "objective": "OS、Git、言語処理系、エディターを区別する",
+    "diagram": "エディター → ソース ／ Python → 実行 ／ Git → 変更履歴",
+    "mnemonic": "書く・動かす・残す",
+    "windows": "Windowsでも同じ役割。パスや既定シェル、環境の導入手段に違いがある。",
+    "commands": [
+      {
+        "command": "git --version",
+        "expect": "git version ...",
+        "stop": "個人または製品リポジトリでは設定変更やpushを行わない。"
+      }
+    ],
+    "exercise": "導入済みのGit・python3の版を記録、未取得は未取得と記す",
+    "hints": [
+      "--versionは変更しない",
+      "エディターの版と別"
+    ],
+    "quiz": {
+      "prompt": "Gitでコミットすれば外付SSDにも複製される？",
+      "answer": "いいえ。コミットと独立した複製は別です。"
+    },
+    "recovery": "未導入ならエラーを記録し、パッケージ更新とは別に承認を取る。",
+    "reference": {
+      "title": "Git公式マニュアル",
+      "url": "https://git-scm.com/docs/git"
+    }
+  },
+  {
+    "id": "linux-12",
+    "title": "保存・バックアップ・復旧",
+    "objective": "元ファイルを壊さずに別コピーを比較できる",
+    "diagram": "正本 → 別媒体の控え → 隔離復元 → 一致確認",
+    "mnemonic": "コピー・復元・照合",
+    "windows": "Windowsの復元ポイントも、個人ファイルの独立コピーとは別。",
+    "commands": [
+      {
+        "command": "sha256sum -- source.txt restored.txt",
+        "expect": "2行のSHA-256。教材用ファイルのハッシュが一致することを確認。",
+        "stop": "source.txtとrestored.txtは隔離練習用。元データで復元や上書きをしない。"
+      }
+    ],
+    "exercise": "教材から同じ内容の2ファイルを別名で用意し、1文字違う場合も比べる",
+    "hints": [
+      "左端64桁を見る",
+      "ファイル名は一致条件ではない"
+    ],
+    "quiz": {
+      "prompt": "同じSSDに2コピーあれば、そのSSDの故障から守れる？",
+      "answer": "いいえ。同じ故障で失うため独立媒体が必要です。"
+    },
+    "recovery": "不一致なら復元を止め、元のコピーを維持。Omarchyでは/homeのデータをシステムの巻戻しだけで保護したと見なさない。",
+    "reference": {
+      "title": "GNU Coreutils SHA-2 utilities",
+      "url": "https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html"
+    }
+  },
+  {
+    "id": "linux-13",
+    "title": "GPUとローカルAI",
+    "objective": "GPU検出・ドライバー・処理の実行・応答品質を分ける",
+    "diagram": "物理GPU → ドライバー → ランタイム → モデル → 応答",
+    "mnemonic": "見えるだけでは使えていない",
+    "windows": "Task ManagerでGPUを確認するのに近いが、GPU認識だけでモデル実行・GPU負荷を証明できない。",
+    "commands": [
+      {
+        "command": "nvidia-smi",
+        "expect": "ドライバーが応答すればGPU名・メモリなど",
+        "stop": "RTX 5060の実機動作は未確認。ドライバー入替、巨大モデル取得、実データ入力はしない。"
+      }
+    ],
+    "exercise": "GPU名とVRAM上限を控え、OSが認識した結果とモデルが動いた結果を別欄に書く",
+    "hints": [
+      "GPU名を読む",
+      "メモリ容量は処理成功ではない"
+    ],
+    "quiz": {
+      "prompt": "8GB VRAMなら任意のモデルが動く？",
+      "answer": "いいえ。重み、量子化、入力文脈などで必要量が変わります。"
+    },
+    "recovery": "コマンドなし又は通信エラーはGPU故障と断定せず、Ubuntu等の他OS手順を混ぜない。",
+    "reference": {
+      "title": "NVIDIA System Management Interface",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/index.html"
+    }
+  }
+]
